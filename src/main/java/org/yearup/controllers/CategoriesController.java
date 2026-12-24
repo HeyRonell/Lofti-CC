@@ -49,9 +49,10 @@ public class CategoriesController {
         // get the category by id
         Category category = categoryService.getById(id);
 
-        if (category == null) {
+        if (category == null) { // a 404 if the category is not found.
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found");
         }
+        // otherwise return the category
         return category;
     }
 
@@ -65,33 +66,46 @@ public class CategoriesController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found");
         }
 
+        //Returning the list of products by the category here.
         return productService.listByCategoryId(categoryId);
     }
 
     // add annotation to call this method for a POST action
     // add annotation to ensure that only an ADMIN can call this function
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
         // insert the category and return it with status 201 Created
-        return ResponseEntity.status(HttpStatus.CREATED);
+        Category saved = CategoryService.create(category);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
+    @PutMapping("{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
         // update the category by id and return the updated category (200 OK)
-        return null;
+        if  (categoryService.getById(id) == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found");
+        }
+        return categoryService.update(id, category);
     }
 
 
     // add annotation to call this method for a DELETE action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    public ResponseEntity<Void> deleteCategory(@PathVariable int id)
+    @DeleteMapping("{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ResponseEntity<Void> deleteCategory(@PathVariable int id) //supposed to return nothing
     {
+        if(categoryService.getById(id) == null) { //404 if this id is not found
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found");
+        }
         // delete the category by id and return status 204 No Content
-        return null;
+        categoryService.delete(id); // deletes the id.
+        return ResponseEntity.noContent().build(); //returns our 204 error
     }
 }
