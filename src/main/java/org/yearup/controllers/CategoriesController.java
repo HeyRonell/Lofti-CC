@@ -77,7 +77,7 @@ public class CategoriesController {
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
         // insert the category and return it with status 201 Created
-        Category saved = CategoryService.create(category);
+        Category saved = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
