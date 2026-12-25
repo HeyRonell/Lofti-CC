@@ -3,6 +3,7 @@ package org.yearup.service;
 import org.junit.jupiter.api.Test;
 import org.yearup.models.Product;
 import org.yearup.repository.ProductRepository;
+import java.util.Optional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -46,5 +47,22 @@ class ProductServiceTest
         // assert first one checks to see how many return the second will check for the name to see if it matches.
         assertEquals(1, actual.size(), "Because non-featured products should be returned too.");
         assertEquals("Denim Jacket", actual.get(0).getName(), "Because non-featured products should be returned too.");
+    }
+
+    @Test
+    public void update_shouldSave_theNewStock()
+    {
+        // arrange
+        Product existing = new Product(1, "Denim Jacket", new BigDecimal("79.99"), 1, "", "Blue", 25, true, "");
+        Product changes = new Product(1, "Denim Jacket", new BigDecimal("79.99"), 1, "", "Blue", 100, true, "");
+        when(productRepository.findById(1)).thenReturn(Optional.of(existing));
+        when(productRepository.save(existing)).thenReturn(existing);
+
+        // act
+        Product actual = productService.update(1, changes);
+
+        // assert
+        // TODO (you): check that actual's stock is 100
+        assertEquals(100, actual.getStock(), "should push out 100.");
     }
 }
