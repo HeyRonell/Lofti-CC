@@ -36,12 +36,18 @@ public class ShoppingCartService
 
     // add additional methods here
 
-    public ShoppingCart addProduct(int userId, Product product) {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, product.getProductId());
+    public ShoppingCart addProduct(int userId, int productId) {
 
-        if (row == null) {
-            ShoppingCart cart = new ShoppingCart();
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (row == null) { //this will create a new row and set the user/product id
+            row = new CartItem();
+            row.setUserId(userId);
+            row.setProductId(productId);
+        } else {
+            row.setQuantity(row.getQuantity() + 1);
         }
+        shoppingCartRepository.save(row);
         return getByUserId(userId);
     }
 }
