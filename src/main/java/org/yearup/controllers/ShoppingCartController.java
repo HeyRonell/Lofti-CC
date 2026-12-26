@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
@@ -56,6 +57,7 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
+    // method that we can use in our PostMapping
     private int getUserId(Principal principal)
     {
         String userName = principal.getName(); // token holding the username
@@ -75,4 +77,10 @@ public class ShoppingCartController
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
 
+    @DeleteMapping
+    public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
+        if (ShoppingCartService.getUser == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ShoppingCart service is null");
+        }
+    }
 }
