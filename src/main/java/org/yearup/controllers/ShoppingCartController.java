@@ -79,7 +79,7 @@ public class ShoppingCartController
 
     @DeleteMapping
     public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
-        if (ShoppingCartService.getUser == null) {
+        if (ShoppingCartService.getUserId == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ShoppingCart service is null");
         }
     }
