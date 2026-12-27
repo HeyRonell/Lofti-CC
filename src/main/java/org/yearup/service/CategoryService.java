@@ -46,7 +46,10 @@ public class CategoryService
 
     public void delete(int categoryId)
     {
-        // delete category
-        categoryRepository.deleteById(categoryId);
+        // Find the existing category or throw a 404 exception.
+        Category existingCategory = getById(categoryId);
+
+        // Delete the category from the database.
+        categoryRepository.delete(existingCategory);
     }
 }

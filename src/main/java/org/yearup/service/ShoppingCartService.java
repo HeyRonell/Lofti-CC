@@ -1,5 +1,6 @@
 package org.yearup.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
@@ -36,12 +37,36 @@ public class ShoppingCartService
 
     // add additional methods here
 
-    public ShoppingCart addProduct(int userId, Product product) {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, product.getProductId());
+    public ShoppingCart addProduct(int userId, int productId) {
 
-        if (row == null) {
-            ShoppingCart cart = new ShoppingCart();
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (row == null) { //this will create a new row and set the user/product id
+            row = new CartItem();
+            row.setUserId(userId);
+            row.setProductId(productId);
+        } else {
+            row.setQuantity(row.getQuantity() + 1);
         }
+        shoppingCartRepository.save(row);
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity) {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (row != null) {
+            row.setQuantity(quantity);
+            shoppingCartRepository.save(row);
+        }
+
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart clearCart(int userId) {
+        shoppingCartRepository.deleteByUserId(userId);
         return getByUserId(userId);
     }
 }
