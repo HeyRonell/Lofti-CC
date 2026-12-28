@@ -38,12 +38,16 @@ public class ProfileController {
     }
 
     @PutMapping
-    public Profile updateProfile(Principal principal, @RequestBody Profile profile) {
+    @PreAuthorize("isAuthenticated")
+    public Profile updateProfile(Principal principal, @RequestBody Profile changes) {
 
         int userId = getUserId(principal);
-        Profile profile = profileService.update(userId, changes)
+        Profile profile = profileService.update(userId, changes);
 
+        if (profile == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
+        return profile;
     }
 
     private int getUserId(Principal principal)
