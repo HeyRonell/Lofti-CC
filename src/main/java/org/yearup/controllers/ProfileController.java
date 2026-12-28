@@ -38,7 +38,7 @@ public class ProfileController {
     }
 
     @PutMapping
-    @PreAuthorize("isAuthenticated")
+    @PreAuthorize("isAuthenticated()")
     public Profile updateProfile(Principal principal, @RequestBody Profile changes) {
 
         int userId = getUserId(principal);
