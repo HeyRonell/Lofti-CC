@@ -11,10 +11,10 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
-@RestController("profile")
-@RequestMapping
+@RestController
+@RequestMapping("profile")
 @CrossOrigin
-@PreAuthorize("isAuthenticated")
+@PreAuthorize("isAuthenticated()")
 public class ProfileController {
 
     private ProfileService profileService;
