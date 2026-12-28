@@ -42,12 +42,12 @@ public class ProfileController {
     public Profile updateProfile(Principal principal, @RequestBody Profile changes) {
 
         int userId = getUserId(principal);
-        Profile profile = profileService.update(userId, changes);
 
-        if (profile == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if (profileService.getByUserId(userId) == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "profile could not be found.");
         }
-        return profile;
+
+        return profileService.update(userId, changes);
     }
 
     private int getUserId(Principal principal)
