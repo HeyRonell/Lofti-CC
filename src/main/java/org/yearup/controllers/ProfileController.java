@@ -1,0 +1,57 @@
+package org.yearup.controllers;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import org.yearup.models.Profile;
+import org.yearup.models.User;
+import org.yearup.service.ProfileService;
+import org.yearup.service.UserService;
+
+import java.security.Principal;
+
+@RestController("profile")
+@RequestMapping
+@CrossOrigin
+@PreAuthorize("isAuthenticated")
+public class ProfileController {
+
+    private ProfileService profileService;
+    private UserService userService;
+
+    public ProfileController(ProfileService profileService, UserService userService) {
+        this.profileService = profileService;
+        this.userService = userService;
+    }
+
+    @GetMapping
+    public Profile getProfile(Principal principal) {
+
+        Profile profile = profileService.getByUserId(getUserId(principal));
+
+        if (profile == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile could not be found.");
+        }
+
+        return profile;
+    }
+
+    @PutMapping
+    public Profile updateProfile(Principal principal, @RequestBody Profile profile) {
+
+        int userId = getUserId(principal);
+        Profile profile = profileService.update(userId, changes)
+
+        }
+    }
+
+    private int getUserId(Principal principal)
+    {
+        String userName = principal.getName(); // token holding the username
+        User user = userService.getByUserName(userName); // find the full user in the DB
+        return user.getId();
+    }
+
+
+}
