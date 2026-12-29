@@ -10,10 +10,10 @@ import java.time.LocalDateTime;
 public class Order {
     @Id // this field is our primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY) // database creates this
-    @Column(name = "order_Id") // this tells us it goes with the designated column. In this case, its order_id
+    @Column(name = "order_id") // this tells us it goes with the designated column. In this case, its order_id
     private int orderId;
 
-    @Column(name = "user_Id")
+    @Column(name = "user_id")
     private int userId;
 
     private LocalDateTime date;
