@@ -29,7 +29,6 @@ public class OrderService
 
     }
 
-
     // if any step fails, everything is undone, so there is never half an order
     @Transactional
     public Order checkout(int userId)
