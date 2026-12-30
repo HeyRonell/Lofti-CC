@@ -11,7 +11,7 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 **Shoppers can**
 - Search for products by name, color or type of clothing
 - Browse products and filter them by category, clothing type, price and color
-- Register and log in
+- Create an account and log in
 - Add items to a cart that is still there the next time they log in
 - Change quantities, remove one item or clear the whole cart
 - View and update their profile
@@ -19,6 +19,8 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 
 **Admins can also**
 - Add, edit and delete categories and products
+
+The admin features work in the API and are tested in Insomnia. The website doesn't have admin pages yet.
 
 ## Screenshots
 
@@ -60,6 +62,7 @@ The class provided a plain starter website. The new design is inspired by UNIQLO
 - Photo buttons for 13 types of clothing, like outerwear, jeans and boots
 - Filters for color and price
 - A cart with quantity and remove buttons
+- A sign-up form that checks that both passwords match
 - Checkout with an order confirmation
 - A greeting that uses the first name from the shopper's profile
 - Small animations, which turn off for people who prefer less motion
@@ -473,12 +476,13 @@ I also tested the running API with an Insomnia collection of 142 tests, all pass
 In order of priority:
 
 1. **Input validation.** Return a clear message when a field is missing or too long, or when a cart quantity is zero or less.
-2. **Order history.** Let shoppers see their past orders.
-3. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
-4. **Search in the API.** The website loads every product and searches through them itself. A bigger store should search in the database.
-5. **Clothing types in the database.** The website sorts products into types by their names. Saving the type with each product would be more reliable.
-6. **Faster carts.** Load all the products in a cart with one database query instead of one query per item.
-7. **Payments and shipping costs.**
+2. **Admin pages on the website.** The API already lets admins manage products and categories, so the website needs pages for it.
+3. **Order history.** Let shoppers see their past orders.
+4. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
+5. **Search in the API.** The website loads every product and searches through them itself. A bigger store should search in the database.
+6. **Clothing types in the database.** The website sorts products into types by their names. Saving the type with each product would be more reliable.
+7. **Faster carts.** Load all the products in a cart with one database query instead of one query per item.
+8. **Payments and shipping costs.**
 
 ## Credits
 
