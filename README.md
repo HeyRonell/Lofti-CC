@@ -2,17 +2,20 @@
 
 Lofti Co. is an online clothing store that sells tops, bottoms and shoes. This repository is the backend: a REST API built with Java and Spring Boot that handles products, categories, user accounts, shopping carts, profiles and checkout.
 
+The website that uses this API is in its own repository: [lofti-frontend](https://github.com/HeyRonell/lofti-frontend).
+
 I built it as my solo capstone project for Year Up United's Software Career Pathway. The project began with starter code that had some features working, some broken and some missing. My job was to finish it, fix it and test it.
 
 ## What it does
 
 **Shoppers can**
-- Browse products and filter them by category, price and color
+- Search for products by name, color or type of clothing
+- Browse products and filter them by category, clothing type, price and color
 - Register and log in
 - Add items to a cart that is still there the next time they log in
-- Change quantities or clear the cart
+- Change quantities, remove one item or clear the whole cart
 - View and update their profile
-- Check out, which turns their cart into an order
+- Check out on the website, which turns their cart into an order
 
 **Admins can also**
 - Add, edit and delete categories and products
@@ -21,15 +24,23 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 
 **Home page**
 
-![Lofti Co. home page showing products](docs/screenshots/home.png)
+![Lofti Co. home page with header art and category buttons](docs/screenshots/home.png)
 
-**Filtering by category**
+**Searching**
 
-![Products filtered by category](docs/screenshots/category-filter.png)
+![Search suggestions with photos and prices for the word jacket](docs/screenshots/search.png)
+
+**Shopping by type**
+
+![Tops filtered to show only outerwear](docs/screenshots/category-filter.png)
 
 **Shopping cart**
 
-![Shopping cart with several items](docs/screenshots/cart.png)
+![Shopping cart with two items and the shipping address](docs/screenshots/cart.png)
+
+**Order placed**
+
+![Order confirmation page](docs/screenshots/order.png)
 
 **Profile**
 
@@ -38,6 +49,22 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 **Checkout tests passing in Insomnia**
 
 ![Insomnia checkout tests passing](docs/screenshots/insomnia-checkout.png)
+
+## The website
+
+The class provided a plain starter website. The new design is inspired by UNIQLO, with features that match what the API can do:
+
+- Header art that changes for each category, with prices that come from the API
+- A search box that suggests products as you type
+- Photo buttons for 13 types of clothing, like outerwear, jeans and boots
+- Filters for color and price
+- A cart with quantity and remove buttons
+- Checkout with an order confirmation
+- A greeting that uses the first name from the shopper's profile
+- Small animations, which turn off for people who prefer less motion
+- A layout that works on phones, tablets and computers
+
+The changes to the website's HTML, CSS and JavaScript were written by Claude, an AI assistant. I directed the design, chose the photos and tested each change.
 
 ## Interesting piece of code: checkout
 
@@ -116,6 +143,7 @@ Both fixes have unit tests so the bugs can't quietly come back.
 | GET | `/cart` | View your cart | Logged in |
 | POST | `/cart/products/{productId}` | Add a product to your cart | Logged in |
 | PUT | `/cart/products/{productId}` | Change a product's quantity | Logged in |
+| DELETE | `/cart/products/{productId}` | Remove one product from your cart | Logged in |
 | DELETE | `/cart` | Clear your cart | Logged in |
 | GET | `/profile` | View your profile | Logged in |
 | PUT | `/profile` | Update your profile | Logged in |
@@ -130,6 +158,7 @@ Both fixes have unit tests so the bugs can't quietly come back.
 - JUnit 5, Mockito and H2 for testing
 - Insomnia for testing the API
 - Maven
+- HTML, CSS, JavaScript, Bootstrap and Axios for the website
 
 ## How it's organized
 
@@ -145,8 +174,8 @@ Both fixes have unit tests so the bugs can't quietly come back.
 You'll need Java 17 or newer and MySQL.
 
 1. Clone this repository.
-2. Run `database/create_database_clothingstore.sql` in MySQL Workbench.
-3. Set an environment variable named `DB_PASSWORD` to your MySQL password. If your username isn't `root`, set `DB_USERNAME` too.
+2. Run `database/create_database_clothingstore.sql` in MySQL Workbench. Running it again resets the store to its starting data.
+3. Open `src/main/resources/application.properties` and enter your own MySQL username and password.
 4. Run `ECommerceApplication` in IntelliJ, or use the command line:
    ```
    ./mvnw spring-boot:run
@@ -154,6 +183,16 @@ You'll need Java 17 or newer and MySQL.
    On Windows, use `mvnw.cmd spring-boot:run`.
 
 The API runs at `http://localhost:8080`.
+
+To use the website, start the API first. Then clone [lofti-frontend](https://github.com/HeyRonell/lofti-frontend), open it in IntelliJ, right-click `index.html` and choose **Open In > Browser**.
+
+You can log in with one of the sample accounts. The password for all of them is `password`.
+
+| Username | Role |
+|---|---|
+| `george` | Shopper, with items already in the cart |
+| `user` | Shopper |
+| `admin` | Admin |
 
 ## Tests
 
@@ -169,12 +208,17 @@ I also tested the running API with an Insomnia collection that covers each phase
 
 In order of priority:
 
-1. **Checkout on the website.** The API supports it, but the site needs a checkout button and a confirmation page.
-2. **Input validation.** Return a clear message when a field is missing or too long.
-3. **Order history.** Let shoppers see their past orders.
-4. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
-5. **Faster carts.** Load all the products in a cart with one database query instead of one query per item.
-6. **Payments and shipping costs.**
+1. **Input validation.** Return a clear message when a field is missing or too long, or when a cart quantity is zero or less.
+2. **Order history.** Let shoppers see their past orders.
+3. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
+4. **Search in the API.** The website loads every product and searches through them itself. A bigger store should search in the database.
+5. **Clothing types in the database.** The website sorts products into types by their names. Saving the type with each product would be more reliable.
+6. **Faster carts.** Load all the products in a cart with one database query instead of one query per item.
+7. **Payments and shipping costs.**
+
+## Credits
+
+Product and header photos come from the class starter files, [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com). See [image-sources.txt](src/main/resources/image-sources.txt) for details.
 
 ## Author
 

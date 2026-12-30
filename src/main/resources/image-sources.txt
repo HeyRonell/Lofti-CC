@@ -1,0 +1,11 @@
+All images, aside from the starter package files, are taken from Pexels.com and Unsplash.com
+
+Both are free image sites that allow users to download pictures based on desired searches.
+
+Pexel's website:
+https://www.pexels.com/
+
+Unsplash's website:
+https://unsplash.com/
+
+All front end work is done using Claude Code AI. I have no knowledge of HTML, CSS, OR JS.
