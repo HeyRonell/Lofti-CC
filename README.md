@@ -24,7 +24,7 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 
 **Home page**
 
-![Lofti Co. home page with header art and category buttons](docs/screenshots/home.png)
+![Lofti Co. home page with header art, clothing type buttons and featured tops](docs/screenshots/home.png)
 
 **Searching**
 
@@ -55,6 +55,7 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 The class provided a plain starter website. The new design is inspired by UNIQLO, with features that match what the API can do:
 
 - Header art that changes for each category, with prices that come from the API
+- A home page with featured items for each category, chosen by the `featured` value in the database, and a "Show more" button that opens the full category
 - A search box that suggests products as you type
 - Photo buttons for 13 types of clothing, like outerwear, jeans and boots
 - Filters for color and price
@@ -149,6 +150,12 @@ Both fixes have unit tests so the bugs can't quietly come back.
 | PUT | `/profile` | Update your profile | Logged in |
 | POST | `/orders` | Check out | Logged in |
 
+### Interactive API docs
+
+`openapi.yaml` describes every endpoint, including what to send and what comes back. While the API is running, you can read it and try the endpoints in your browser at `http://localhost:8080/swagger-ui.html`.
+
+To try an endpoint that needs a login, send `POST /login` first, copy the token, then paste it into the **Authorize** button at the top of the page.
+
 ## Built with
 
 - Java 17
@@ -157,6 +164,7 @@ Both fixes have unit tests so the bugs can't quietly come back.
 - JSON Web Tokens (JWT) for login
 - JUnit 5, Mockito and H2 for testing
 - Insomnia for testing the API
+- OpenAPI and Swagger UI for the API docs
 - Maven
 - HTML, CSS, JavaScript, Bootstrap and Axios for the website
 
