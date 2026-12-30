@@ -116,9 +116,9 @@ VALUES  ('Tops', 'T-shirts, hoodies, sweaters, jackets, and other upper body clo
 /* INSERT Products */
 -- Tops (Category 1)
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
-VALUES  ('ButterGoods Classic Logo Hoodie', 89.99, 1, 'Australian streetwear brand with quality construction.', 'buttergoods-hoodie.jpg', 25, 1, 'Black'),
-        ('Champion Powerblend Hoodie', 54.99, 1, 'Classic athletic hoodie with C logo.', 'champion-hoodie.jpg', 40, 1, 'Gray'),
-        ('Plain White T-Shirt', 19.99, 1, 'Basic cotton crew neck t-shirt.', 'full-white-tshirt.jpg', 100, 1, 'White'),
+VALUES  ('Graphic Hoodie', 89.99, 1, 'Heavyweight hoodie with an illustrated print.', 'full-graphic-hoodie.jpg', 25, 1, 'Green'),
+        ('Heather Gray Hoodie', 54.99, 1, 'Classic pullover in soft heather gray.', 'full-heather-hoodie.jpg', 40, 1, 'Gray'),
+        ('Plain White T-Shirt', 19.99, 1, 'Basic cotton t-shirt with a boxy fit.', 'full-plain-white-tshirt.jpg', 100, 1, 'White'),
         ('Black Graphic T-Shirt', 19.99, 1, 'Relaxed cotton t-shirt with a lightning print.', 'full-graphic-tshirt.jpg', 95, 1, 'Black'),
         ('Cropped Hoodie', 49.99, 1, 'Soft fleece hoodie with a cropped fit.', 'full-cropped-hoodie.jpg', 40, 0, 'Yellow'),
         ('Crewneck Sweatshirt', 59.99, 1, 'Heavyweight crewneck with a clean, plain front.', 'full-black-crewneck.jpg', 35, 0, 'Black'),
@@ -140,12 +140,12 @@ VALUES  ('ButterGoods Classic Logo Hoodie', 89.99, 1, 'Australian streetwear bra
 -- Bottoms (Category 2)
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
 VALUES  ('Wide-Leg Jeans', 69.99, 2, 'Light wash denim with a wide leg.', 'full-wide-leg-jeans.jpg', 50, 1, 'Blue'),
-        ('Black Jeans', 69.99, 2, 'Modern black denim jeans.', 'black-jeans.jpg', 45, 1, 'Black'),
-        ('High-Waisted Jeans', 74.99, 2, 'Modern high-rise skinny jeans.', 'high-waist-jeans.jpg', 45, 1, 'Blue'),
+        ('Faded Black Jeans', 69.99, 2, 'Washed black denim with a loose, wide leg.', 'full-faded-black-jeans.jpg', 45, 1, 'Black'),
+        ('High-Waisted Jeans', 74.99, 2, 'High-rise jeans with a tapered leg.', 'full-high-waisted-jeans.jpg', 45, 1, 'Blue'),
         ('Khaki Chinos', 54.99, 2, 'Casual cropped chinos in khaki.', 'full-khaki-chinos.jpg', 40, 0, 'Khaki'),
-        ('Track Pants', 49.99, 2, 'Comfortable athletic sweatpants.', 'track-pants.jpg', 35, 0, 'Black'),
+        ('Baggy Pants', 49.99, 2, 'Easy pull-on pants with a baggy leg.', 'full-baggy-pants.jpg', 35, 0, 'Black'),
         
-        ('Denim Shorts', 34.99, 2, 'Classic mid-rise denim shorts.', 'denim-shorts.jpg', 50, 0, 'Blue'),
+        ('Denim Shorts', 34.99, 2, 'High-waisted denim shorts with a tie waist.', 'full-denim-shorts.jpg', 50, 0, 'Blue'),
         
         
 
@@ -153,12 +153,12 @@ VALUES  ('Wide-Leg Jeans', 69.99, 2, 'Light wash denim with a wide leg.', 'full-
         ('Sweatpants', 44.99, 2, 'Soft fleece sweatpants with a drawstring waist.', 'full-yellow-sweatpants.jpg', 40, 0, 'Yellow'),
         
         ('Cargo Pants', 59.99, 2, 'Utility pants with multiple pockets.', 'full-black-cargo-pants.jpg', 25, 0, 'Black'),
-        ('Athletic Shorts', 29.99, 2, 'Performance shorts for working out.', 'athletic-shorts.jpg', 50, 0, 'Black'),
-        ('Tiered Maxi Skirt', 44.99, 2, 'Long flowing skirt with ruffled tiers.', 'maxi-skirt.jpg', 30, 0, 'Purple'),
+        ('Athletic Shorts', 29.99, 2, 'Lightweight shorts for working out.', 'full-athletic-shorts.jpg', 50, 0, 'Pink'),
+        ('Printed Midi Skirt', 44.99, 2, 'Flowing midi skirt with a spotted print.', 'full-printed-midi-skirt.jpg', 30, 0, 'Beige'),
         ('Baggy Jeans', 64.99, 2, 'Dark wash denim with a loose fit.', 'full-baggy-jeans.jpg', 40, 0, 'Navy'),
-        ('Swim Shorts', 34.99, 2, 'Quick-dry shorts for swimming.', 'board-shorts.jpg', 35, 0, 'Red'),
-        ('Palazzo Pants', 49.99, 2, 'Wide-leg flowing pants.', 'palazzo-pants.jpg', 25, 0, 'Black'),
-        ('Floral Board Shorts', 39.99, 2, 'Knee-length shorts with a floral print.', 'bermuda-shorts.jpg', 45, 0, 'Pink');
+        ('Casual Shorts', 34.99, 2, 'Everyday knee-length cotton shorts.', 'full-casual-shorts.jpg', 35, 0, 'Gray'),
+        ('Palazzo Pants', 49.99, 2, 'Wide-leg flowing pants.', 'full-palazzo-pants.jpg', 25, 0, 'Beige'),
+        ('Fleece Shorts', 39.99, 2, 'Soft fleece shorts with a drawstring waist.', 'full-fleece-shorts.jpg', 45, 0, 'Blue');
 
 -- Shoes (Category 3)
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
@@ -186,7 +186,7 @@ VALUES  ('Adidas Sneakers', 89.99, 3, 'Classic sneakers with three stripes brand
 -- more tops and sneakers
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
 VALUES  ('Puffer Jacket', 94.99, 1, 'Warm quilted jacket with a high collar.', 'full-puffer-jacket.jpg', 15, 0, 'White'),
-        ('Bomber Jacket', 59.99, 1, 'Lightweight zip-up bomber jacket.', 'full-bomber-jacket.jpg', 25, 0, 'Rust'),
+        ('Bomber Jacket', 59.99, 1, 'Lightweight zip-up bomber jacket.', 'full-olive-bomber-jacket.jpg', 25, 0, 'Olive'),
         ('Nike Air Force 1 Sneakers', 94.99, 3, 'Black leather sneakers with a thick sole.', 'full-nike-air-force-1.jpg', 25, 0, 'Black');
 
 -- new arrivals
@@ -194,10 +194,10 @@ INSERT INTO products (name, price, category_id, description, image_url, stock, f
 VALUES  ('Red Evening Dress', 149.99, 1, 'Floor-length dress with a full skirt.', 'full-red-evening-dress.jpg', 15, 1, 'Red'),
         ('Satin Slip Dress', 129.99, 1, 'Long satin dress with a side slit.', 'full-black-slip-dress.jpg', 15, 0, 'Black'),
         ('Beach Wrap Dress', 89.99, 1, 'Light maxi dress that ties at the waist.', 'full-beach-wrap-dress.jpg', 20, 1, 'Blue'),
-        ('Flutter Sleeve Maxi Dress', 79.99, 1, 'Emerald maxi dress with a ruffled neckline.', 'full-green-maxi-dress.jpg', 20, 0, 'Green'),
+        ('Floral Lace Romper', 79.99, 1, 'Sheer lace romper with floral details.', 'full-lace-romper.jpg', 20, 0, 'White'),
         ('Button-Front Dress', 74.99, 1, 'Collared mini dress with a tie waist.', 'full-white-button-dress.jpg', 25, 0, 'White'),
         ('Tunic Dress', 69.99, 1, 'Long sleeve tunic dress with a high collar.', 'full-tunic-dress.jpg', 20, 0, 'Pink'),
-        ('Belted Romper', 54.99, 1, 'Sleeveless romper with a matching belt.', 'full-belted-romper.jpg', 25, 0, 'Olive'),
+        ('Belted Romper', 54.99, 1, 'Long sleeve romper with a matching belt.', 'full-blue-romper.jpg', 25, 0, 'Blue'),
         ('Patchwork Coat', 139.99, 1, 'Long wool-blend coat with a patchwork pattern.', 'full-patchwork-coat.jpg', 12, 1, 'Brown'),
         ('White Blazer', 119.99, 1, 'Oversized double-breasted blazer.', 'full-white-blazer.jpg', 18, 0, 'White'),
         ('Varsity Jacket', 89.99, 1, 'Bright varsity jacket with letter patches.', 'full-varsity-jacket.jpg', 20, 0, 'Red'),
@@ -210,7 +210,58 @@ VALUES  ('Red Evening Dress', 149.99, 1, 'Floor-length dress with a full skirt.'
         ('Strappy Heels', 79.99, 3, 'Tie-up heels with ruffled straps.', 'full-strappy-heels.jpg', 18, 0, 'Red'),
         ('Belted Trench Coat', 119.99, 1, 'Short trench coat with a tie waist.', 'full-pink-trench-coat.jpg', 15, 1, 'Pink'),
         ('Jellyfish Print Shirt', 49.99, 1, 'Relaxed button-up with a bright ocean print.', 'full-jellyfish-shirt.jpg', 25, 0, 'Navy'),
-        ('Sherpa Denim Jacket', 99.99, 1, 'Black denim jacket with a warm sherpa lining.', 'full-sherpa-denim-jacket.jpg', 18, 0, 'Black');
+        ('Sherpa Denim Jacket', 99.99, 1, 'Black denim jacket with a warm sherpa lining.', 'full-sherpa-denim-jacket.jpg', 18, 0, 'Black'),
+        ('Twill Shorts', 36.99, 2, 'Relaxed shorts with an elastic waist.', 'full-twill-shorts.jpg', 35, 0, 'Khaki'),
+        ('High-Waisted Shorts', 32.99, 2, 'Tailored high-rise shorts.', 'full-high-waisted-shorts.jpg', 35, 0, 'Black'),
+        ('Cargo Mini Skirt', 42.99, 2, 'Structured mini skirt with flap pockets.', 'full-cargo-mini-skirt.jpg', 25, 1, 'Brown'),
+        ('Pleated Mini Skirt', 39.99, 2, 'Classic mini skirt with side pleats.', 'full-pleated-mini-skirt.jpg', 30, 0, 'Black'),
+        ('Ruffled Mini Skirt', 44.99, 2, 'Layered mini skirt with a lace-up side.', 'full-ruffled-mini-skirt.jpg', 25, 0, 'Navy'),
+        ('Classic White Hoodie', 54.99, 1, 'Midweight pullover with a small chest logo.', 'full-white-hoodie.jpg', 35, 1, 'White'),
+        ('Oversized Hoodie', 64.99, 1, 'Extra roomy hoodie in a warm clay color.', 'full-oversized-hoodie.jpg', 30, 1, 'Rust'),
+        ('Fleece Hoodie', 59.99, 1, 'Cozy fleece hoodie with a deep hood.', 'full-fleece-hoodie.jpg', 30, 0, 'Green'),
+        ('Cropped Pullover Hoodie', 49.99, 1, 'Boxy hoodie with a cropped hem.', 'full-cropped-pullover-hoodie.jpg', 30, 0, 'Olive'),
+        ('Script Logo Hoodie', 52.99, 1, 'Soft pullover with a script logo.', 'full-pink-logo-hoodie.jpg', 30, 0, 'Pink'),
+        ('Lightweight Hoodie', 47.99, 1, 'Easy layering hoodie for cool evenings.', 'full-lightweight-hoodie.jpg', 40, 0, 'Gray'),
+        ('Faux Leather Blazer', 99.99, 1, 'Oversized blazer with a leather look.', 'full-faux-leather-blazer.jpg', 18, 0, 'Black'),
+        ('Ruffled Mini Dress', 64.99, 1, 'Knit mini dress with a ruffled neckline.', 'full-ruffled-mini-dress.jpg', 20, 0, 'White'),
+        ('Cotton Shorts', 31.99, 2, 'Classic cotton shorts with a clean hem.', 'full-white-shorts.jpg', 40, 0, 'White'),
+        ('Straight-Leg Jeans', 72.99, 2, 'Dark wash jeans with a straight leg.', 'full-straight-leg-jeans.jpg', 40, 1, 'Navy'),
+        ('Cuffed Jeans', 66.99, 2, 'Mid wash jeans with a rolled cuff.', 'full-cuffed-jeans.jpg', 35, 0, 'Blue'),
+        ('Slim Ankle Jeans', 62.99, 2, 'Slim jeans that stop at the ankle.', 'full-slim-ankle-jeans.jpg', 35, 0, 'Blue'),
+        ('Relaxed Jeans', 68.99, 2, 'Roomy light wash jeans with a cropped leg.', 'full-relaxed-jeans.jpg', 35, 0, 'Blue'),
+        ('Ripped Skinny Jeans', 59.99, 2, 'Light wash skinny jeans with ripped knees.', 'full-ripped-skinny-jeans.jpg', 35, 0, 'Blue'),
+        ('Gray Wide-Leg Jeans', 71.99, 2, 'Washed gray denim with a wide leg.', 'full-gray-wide-leg-jeans.jpg', 30, 0, 'Gray'),
+        ('Faux Leather Bomber Jacket', 119.99, 1, 'Roomy bomber with a classic collar.', 'full-leather-bomber.jpg', 15, 1, 'Black'),
+        ('Brown Leather Jacket', 149.99, 1, 'Zip-up jacket in warm brown.', 'full-brown-leather-jacket.jpg', 12, 1, 'Brown'),
+        ('High-Neck Bomber Jacket', 129.99, 1, 'Oversized bomber with a tall snap collar.', 'full-oversized-leather-jacket.jpg', 12, 0, 'Brown'),
+        ('Utility Bomber Jacket', 89.99, 1, 'Padded bomber with a zip sleeve pocket.', 'full-utility-bomber-jacket.jpg', 22, 0, 'Olive'),
+        ('Biker Jacket', 139.99, 1, 'Classic biker jacket with wide lapels.', 'full-biker-jacket.jpg', 14, 0, 'Black'),
+        ('Racer Jacket', 124.99, 1, 'Moto jacket with striped sleeves.', 'full-racer-jacket.jpg', 14, 0, 'Black'),
+        ('Relaxed Blazer', 94.99, 1, 'Long double-breasted blazer.', 'full-blue-blazer.jpg', 18, 0, 'Blue'),
+        ('Corduroy Shirt', 54.99, 1, 'Soft corduroy button-up in rich brown.', 'full-corduroy-shirt.jpg', 28, 0, 'Brown'),
+        ('Oxford Shirt', 49.99, 1, 'Everyday button-up in light blue.', 'full-oxford-shirt.jpg', 35, 1, 'Blue'),
+        ('Oversized Button-Up Shirt', 56.99, 1, 'Roomy cotton shirt with wide sleeves.', 'full-oversized-shirt.jpg', 28, 0, 'Beige'),
+        ('Boxy Button-Up Shirt', 46.99, 1, 'Short sleeve shirt in golden yellow.', 'full-boxy-shirt.jpg', 30, 0, 'Yellow'),
+        ('Cream Blouse', 52.99, 1, 'Flowing button-up blouse.', 'full-cream-blouse.jpg', 30, 0, 'Beige'),
+        ('Embroidered Blouse', 47.99, 1, 'White blouse with an embroidered collar.', 'full-embroidered-blouse.jpg', 28, 0, 'White'),
+        ('Printed Blouse', 49.99, 1, 'High-neck blouse with a delicate print.', 'full-printed-blouse.jpg', 25, 0, 'Pink'),
+        ('Sheer Sleeve Blouse', 48.99, 1, 'Collared blouse with sheer sleeves.', 'full-sheer-sleeve-blouse.jpg', 28, 0, 'White'),
+        ('Ribbed Tank Top', 22.99, 1, 'Fitted ribbed tank in white.', 'full-ribbed-tank.jpg', 60, 1, 'White'),
+        ('Fitted Tank Top', 24.99, 1, 'Stretch cotton tank with a close fit.', 'full-fitted-tank.jpg', 55, 0, 'Black'),
+        ('Scoop Neck Tank Top', 21.99, 1, 'Soft tank with a square scoop neck.', 'full-scoop-neck-tank.jpg', 55, 0, 'Black'),
+        ('Graphic Tank Top', 23.99, 1, 'Cropped tank with a bold print.', 'full-graphic-tank.jpg', 40, 0, 'White'),
+        ('Oversized Graphic T-Shirt', 34.99, 1, 'Heavy cotton t-shirt with a chest logo.', 'full-oversized-graphic-tshirt.jpg', 45, 0, 'Black'),
+        ('Washed Rust T-Shirt', 29.99, 1, 'Extra soft t-shirt in a faded finish.', 'full-rust-tshirt.jpg', 45, 0, 'Rust'),
+        ('Relaxed T-Shirt', 27.99, 1, 'Easy t-shirt with a small chest print.', 'full-relaxed-tshirt.jpg', 50, 0, 'Green'),
+        ('Back Print T-Shirt', 36.99, 1, 'Oversized t-shirt with a large back print.', 'full-back-print-tshirt.jpg', 35, 0, 'Black'),
+        ('Utility Cargo Pants', 62.99, 2, 'Loose cargos with zip-off style seams.', 'full-utility-cargo-pants.jpg', 30, 1, 'Olive'),
+        ('Wide-Leg Cargo Pants', 64.99, 2, 'High-waisted cargos with a wide leg.', 'full-wide-leg-cargo-pants.jpg', 28, 0, 'Brown'),
+        ('Slouchy Cargo Pants', 61.99, 2, 'Relaxed cargos with big side pockets.', 'full-slouchy-cargo-pants.jpg', 28, 0, 'Charcoal'),
+        ('Parachute Pants', 58.99, 2, 'Light, airy pants with gathered knees.', 'full-parachute-pants.jpg', 32, 0, 'Khaki'),
+        ('Drawstring Cargo Pants', 57.99, 2, 'Soft cargos with a drawstring hem.', 'full-drawstring-cargo-pants.jpg', 30, 0, 'Tan'),
+        ('Baggy Trousers', 54.99, 2, 'Loose trousers with a belted waist.', 'full-baggy-trousers.jpg', 30, 0, 'Black'),
+        ('Baggy Wide-Leg Jeans', 73.99, 2, 'Faded blue denim with an extra wide leg.', 'full-baggy-wide-jeans.jpg', 35, 0, 'Blue'),
+        ('Cargo Jeans', 76.99, 2, 'Light wash denim with side pockets.', 'full-cargo-jeans.jpg', 30, 0, 'Blue');
 
 -- add shopping cart items
 INSERT INTO shopping_cart (user_id, product_id, quantity)
