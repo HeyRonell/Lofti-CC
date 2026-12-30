@@ -46,9 +46,9 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 
 ![User profile page](docs/screenshots/profile.png)
 
-**Checkout tests passing in Insomnia**
+**All 142 Insomnia tests passing**
 
-![Insomnia checkout tests passing](docs/screenshots/insomnia-checkout.png)
+![Insomnia runner showing 142 out of 142 tests passed](docs/screenshots/insomnia-tests.png)
 
 ## The website
 
@@ -177,6 +177,262 @@ To try an endpoint that needs a login, send `POST /login` first, copy the token,
 | Repositories | Read and write the database |
 | Models | Represent the data |
 
+### Project structure
+
+The main folders and files:
+
+```text
+Lofti-CC/
+├── database/                              # SQL scripts that create and fill the store
+│   └── create_database_clothingstore.sql  # the script Lofti Co. uses
+├── docs/screenshots/                      # pictures used in this README
+├── src/
+│   ├── main/
+│   │   ├── java/org/yearup/
+│   │   │   ├── controllers/               # handle requests, permissions and status codes
+│   │   │   ├── service/                   # business logic, including checkout
+│   │   │   ├── repository/                # read and write the database
+│   │   │   ├── models/                    # products, categories, carts, profiles and orders
+│   │   │   ├── security/                  # logins, tokens and roles
+│   │   │   └── ECommerceApplication.java  # starts the API
+│   │   └── resources/
+│   │       ├── static/openapi.yaml        # the API docs shown in Swagger
+│   │       ├── application.properties     # database and login settings
+│   │       └── image-sources.txt          # photo credits
+│   └── test/                              # automated tests and their sample data
+├── openapi.yaml                           # a copy of the API docs
+├── pom.xml                                # the libraries the project uses
+└── README.md
+```
+
+The website is in its own repository: [lofti-frontend](https://github.com/HeyRonell/lofti-frontend).
+
+### Class diagrams
+
+These show the backend classes I created or updated, and the starter classes they work with.
+
+- **Green (new):** classes I created
+- **Yellow (updated):** starter classes I finished or fixed
+- **Gray (starter):** classes that came with the project and didn't change
+
+**How the classes work together**
+
+An arrow means "uses". Requests move from left to right: controller, then service, then repository.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction LR
+
+    class CategoriesController:::updated {
+        <<updated>>
+        +getAllCategories() List~Category~
+        +getById() Category
+        +getProductsById() List~Product~
+        +addCategory() Category
+        +updateCategory() Category
+        +deleteCategory()
+    }
+    class ShoppingCartController:::updated {
+        <<updated>>
+        +getCart() ShoppingCart
+        +addToCart() ShoppingCart
+        +updateCart() ShoppingCart
+        +removeFromCart() ShoppingCart
+        +clearCart() ShoppingCart
+    }
+    class OrderController:::added {
+        <<new>>
+        +checkout() Order
+    }
+    class ProfileController:::added {
+        <<new>>
+        +getProfile() Profile
+        +updateProfile() Profile
+    }
+
+    class CategoryService:::updated {
+        <<updated>>
+        +getAllCategories() List~Category~
+        +getById() Category
+        +create() Category
+        +update() Category
+        +delete()
+    }
+    class ProductService:::updated {
+        <<updated>>
+        +search() List~Product~
+        +update() Product
+    }
+    class ShoppingCartService:::updated {
+        <<updated>>
+        +getByUserId() ShoppingCart
+        +addProduct() ShoppingCart
+        +updateQuantity() ShoppingCart
+        +removeProduct() ShoppingCart
+        +clearCart() ShoppingCart
+    }
+    class OrderService:::added {
+        <<new>>
+        +checkout() Order
+    }
+    class ProfileService:::updated {
+        <<updated>>
+        +getByUserId() Profile
+        +update() Profile
+    }
+
+    class CategoryRepository:::starter {
+        <<starter>>
+    }
+    class ProductRepository:::starter {
+        <<starter>>
+    }
+    class ShoppingCartRepository:::starter {
+        <<starter>>
+    }
+    class OrderRepository:::added {
+        <<new>>
+    }
+    class OrderLineItemRepository:::added {
+        <<new>>
+    }
+    class ProfileRepository:::starter {
+        <<starter>>
+    }
+
+    CategoriesController --> CategoryService
+    CategoriesController --> ProductService
+    ShoppingCartController --> ShoppingCartService
+    OrderController --> OrderService
+    ProfileController --> ProfileService
+
+    OrderService --> ShoppingCartService
+    OrderService --> ProfileService
+    ShoppingCartService --> ProductService
+
+    CategoryService --> CategoryRepository
+    ProductService --> ProductRepository
+    ShoppingCartService --> ShoppingCartRepository
+    OrderService --> OrderRepository
+    OrderService --> OrderLineItemRepository
+    ProfileService --> ProfileRepository
+
+    classDef added fill:#d9f2e0,stroke:#1f7a3f,color:#000
+    classDef updated fill:#fff1cc,stroke:#a86b00,color:#000
+    classDef starter fill:#ececec,stroke:#777,color:#000
+```
+
+To keep the diagram easy to read, updated classes list only the methods I wrote or changed. The cart, profile and order controllers also use the starter `UserService` to find out who is logged in.
+
+**The data they use**
+
+`CartItem` is a saved row in the database. `ShoppingCart` and `ShoppingCartItem` are built from those rows when someone opens their cart.
+
+```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
+classDiagram
+    direction TB
+
+    class Order:::added {
+        <<new>>
+        -int orderId
+        -int userId
+        -LocalDateTime date
+        -String address
+        -String city
+        -String state
+        -String zip
+        -BigDecimal shippingAmount
+    }
+    class OrderLineItem:::added {
+        <<new>>
+        -int orderLineItemId
+        -int orderId
+        -int productId
+        -BigDecimal salesPrice
+        -int quantity
+        -BigDecimal discount
+    }
+    class User:::starter {
+        <<starter>>
+        -int id
+        -String username
+    }
+    class Profile:::starter {
+        <<starter>>
+        -int userId
+        -String firstName
+        -String address
+    }
+    class CartItem:::starter {
+        <<starter>>
+        -int cartItemId
+        -int userId
+        -int productId
+        -int quantity
+    }
+    class ShoppingCart:::starter {
+        <<starter>>
+        -Map items
+        +getTotal() BigDecimal
+    }
+    class ShoppingCartItem:::starter {
+        <<starter>>
+        -Product product
+        -int quantity
+        +getLineTotal() BigDecimal
+    }
+    class Product:::starter {
+        <<starter>>
+        -int productId
+        -String name
+        -BigDecimal price
+        -int categoryId
+        -int stock
+    }
+    class Category:::starter {
+        <<starter>>
+        -int categoryId
+        -String name
+    }
+
+    User "1" -- "1" Profile : has
+    User "1" -- "0..*" Order : places
+    User "1" -- "0..*" CartItem : saves
+    Order "1" *-- "1..*" OrderLineItem : contains
+    OrderLineItem "0..*" --> "1" Product : productId
+    CartItem "0..*" --> "1" Product : productId
+    ShoppingCart "1" *-- "0..*" ShoppingCartItem : items
+    ShoppingCartItem "0..*" --> "1" Product : product
+    Category "1" -- "0..*" Product : groups
+
+    classDef added fill:#d9f2e0,stroke:#1f7a3f,color:#000
+    classDef starter fill:#ececec,stroke:#777,color:#000
+```
+
+The starter classes show only their main fields.
+
+**How to read the numbers**
+
+The number next to a class tells you how many of that class there can be.
+
+| Symbol | Meaning | Example |
+|---|---|---|
+| `1` | Exactly one | Each order belongs to one user |
+| `0..*` | Zero or more | A user can have no orders yet, or many |
+| `1..*` | One or more | An order has at least one item, because checkout stops if the cart is empty |
+
+A black diamond means one thing is made up of the other. An order is made up of its line items.
+
 ## Run it yourself
 
 You'll need Java 17 or newer and MySQL.
@@ -210,7 +466,7 @@ The project has more than 60 automated tests covering the controllers, services 
 ./mvnw test
 ```
 
-I also tested the running API with an Insomnia collection that covers each phase of the project, including requests that should fail, such as checking out with an empty cart or using an admin feature as a shopper.
+I also tested the running API with an Insomnia collection of 142 tests, all passing. It covers each phase of the project, including requests that should fail, such as checking out with an empty cart or using an admin feature as a shopper.
 
 ## Future versions
 
