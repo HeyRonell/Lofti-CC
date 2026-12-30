@@ -1,18 +1,18 @@
 openapi: 3.0.3
 
 info:
-  title: Capstone API
+  title: Lofti Co. Clothing Store API
   description: >
-    RESTful API for the Year Up capstone project.
+    REST API for Lofti Co., an online store that sells tops, bottoms and shoes.
     Built with Spring Boot 4, Java 17, MySQL, and JWT authentication.
     Authenticate via POST /login to receive a JWT Bearer token.
     Pass it as "Authorization: Bearer {token}" on all protected requests.
     Tokens expire after 30 hours.
     Roles: ROLE_USER (standard user), ROLE_ADMIN (can manage products and categories).
-    Endpoints marked (@todo) are student assignments not yet implemented.
   version: 1.0.0
   contact:
-    name: Year Up Capstone
+    name: Ronell Bautista
+    url: https://github.com/HeyRonell
 
 servers:
   - url: http://localhost:8080
@@ -30,7 +30,7 @@ tags:
   - name: Profile
     description: Manage the authenticated user's profile
   - name: Orders
-    description: Checkout and order management
+    description: Turn the cart into an order
 
 components:
 
@@ -86,7 +86,7 @@ components:
 
     User:
       type: object
-      description: Authenticated user record. Password is never returned.
+      description: A user account. The password is never returned.
       properties:
         id:
           type: integer
@@ -94,11 +94,9 @@ components:
         username:
           type: string
           example: johndoe
-        role:
-          type: string
-          example: ROLE_USER
         authorities:
           type: array
+          description: The user's role
           items:
             $ref: '#/components/schemas/Authority'
 
@@ -118,29 +116,31 @@ components:
           example: 1
         name:
           type: string
-          example: "Smartphone"
+          example: "Graphic Hoodie"
         price:
           type: number
           format: decimal
-          example: 499.99
+          example: 89.99
         categoryId:
           type: integer
           example: 1
         description:
           type: string
-          example: "A powerful and feature-rich smartphone."
+          example: "Heavyweight hoodie with an illustrated print."
         subCategory:
           type: string
-          example: "Black"
+          description: The product's color
+          example: "Green"
         stock:
           type: integer
-          example: 50
+          example: 25
         featured:
           type: boolean
-          example: false
+          description: The website shows featured products first on All clothing
+          example: true
         imageUrl:
           type: string
-          example: "smartphone.jpg"
+          example: "full-graphic-hoodie.jpg"
 
     Category:
       type: object
@@ -151,10 +151,10 @@ components:
           example: 1
         name:
           type: string
-          example: "Electronics"
+          example: "Tops"
         description:
           type: string
-          example: "Gadgets and consumer electronics"
+          example: "T-shirts, hoodies, sweaters, jackets, and other upper body clothing."
 
     ShoppingCart:
       type: object
@@ -165,39 +165,39 @@ components:
           additionalProperties:
             $ref: '#/components/schemas/ShoppingCartItem'
           example:
-            "1":
+            "8":
               product:
-                productId: 1
-                name: "Smartphone"
-                price: 499.99
+                productId: 8
+                name: "Oversized Denim Jacket"
+                price: 79.99
                 categoryId: 1
-                description: "A powerful and feature-rich smartphone."
+                description: "Roomy black denim jacket for layering."
                 subCategory: "Black"
-                stock: 50
-                featured: false
-                imageUrl: "smartphone.jpg"
-              quantity: 2
-              discountPercent: 0
-              lineTotal: 999.98
-            "15":
-              product:
-                productId: 15
-                name: "External Hard Drive"
-                price: 129.99
-                categoryId: 1
-                description: "Expand your storage with this external hard drive."
-                subCategory: "Gray"
                 stock: 25
                 featured: true
-                imageUrl: "external-hard-drive.jpg"
+                imageUrl: "full-black-denim-jacket.jpg"
+              quantity: 2
+              discountPercent: 0
+              lineTotal: 159.98
+            "10":
+              product:
+                productId: 10
+                name: "Shoulder Stripe T-Shirt"
+                price: 24.99
+                categoryId: 1
+                description: "Loose white t-shirt with black shoulder stripes."
+                subCategory: "White"
+                stock: 70
+                featured: false
+                imageUrl: "full-stripe-tshirt.jpg"
               quantity: 1
               discountPercent: 0
-              lineTotal: 129.99
+              lineTotal: 24.99
         total:
           type: number
           format: decimal
           readOnly: true
-          example: 1129.97
+          example: 184.97
 
     ShoppingCartItem:
       type: object
@@ -215,7 +215,7 @@ components:
           type: number
           format: decimal
           readOnly: true
-          example: 999.98
+          example: 159.98
 
     UpdateCartItemRequest:
       type: object
@@ -261,7 +261,7 @@ components:
 
     Order:
       type: object
-      description: A completed order created from the user's shopping cart at checkout.
+      description: An order made from the user's cart at checkout. The address is copied from the user's profile. The order's line items are saved in the database but are not part of this response.
       properties:
         orderId:
           type: integer
@@ -273,9 +273,10 @@ components:
           example: 1
         date:
           type: string
-          format: date
+          format: date-time
           readOnly: true
-          example: "2026-02-25"
+          description: When the order was placed
+          example: "2026-12-30T13:05:42"
         address:
           type: string
           example: "123 Main St"
@@ -292,49 +293,23 @@ components:
           type: number
           format: decimal
           example: 0.00
-        lineItems:
-          type: array
-          readOnly: true
-          items:
-            $ref: '#/components/schemas/OrderLineItem'
-
-    OrderLineItem:
-      type: object
-      properties:
-        orderLineItemId:
-          type: integer
-          readOnly: true
-          example: 1
-        orderId:
-          type: integer
-          readOnly: true
-          example: 42
-        product:
-          $ref: '#/components/schemas/Product'
-        quantity:
-          type: integer
-          example: 2
-        salesPrice:
-          type: number
-          format: decimal
-          example: 499.99
-        discount:
-          type: number
-          format: decimal
-          example: 0.00
 
     ErrorResponse:
       type: object
       properties:
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-12-30T21:05:42.000Z"
         status:
           type: integer
           example: 404
         error:
           type: string
           example: "Not Found"
-        message:
+        path:
           type: string
-          example: "Resource not found"
+          example: "/categories/99"
 
 paths:
 
@@ -374,7 +349,7 @@ paths:
     post:
       tags: [Authentication]
       summary: Register new user
-      description: Create a new user account. Passwords must match. Returns the created user (HTTP 201).
+      description: Create a new user account and an empty profile for it. Every field is required.
       operationId: register
       security: []
       requestBody:
@@ -391,9 +366,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/User'
         '400':
-          description: Validation error - passwords do not match or fields are missing
-        '409':
-          description: Username already taken
+          description: A field is missing, or the username is already taken
 
   # ========== PRODUCTS ==========
 
@@ -401,7 +374,7 @@ paths:
     get:
       tags: [Products]
       summary: Search / list products
-      description: Returns all products, optionally filtered by category, price range, and subcategory. All parameters are optional.
+      description: Returns all products, optionally filtered by category, price range, and color. All parameters are optional and can be combined.
       operationId: searchProducts
       security: []
       parameters:
@@ -427,10 +400,10 @@ paths:
           schema:
             type: number
             format: decimal
-          example: 500.00
+          example: 100.00
         - name: subCategory
           in: query
-          description: Filter by subcategory name
+          description: Filter by color (upper or lower case both work)
           required: false
           schema:
             type: string
@@ -459,7 +432,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Product'
       responses:
-        '200':
+        '201':
           description: Product created
           content:
             application/json:
@@ -515,6 +488,10 @@ paths:
       responses:
         '200':
           description: Product updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
         '401':
           description: Missing or invalid token
         '403':
@@ -536,7 +513,7 @@ paths:
           schema:
             type: integer
       responses:
-        '200':
+        '204':
           description: Product deleted
         '401':
           description: Missing or invalid token
@@ -550,8 +527,8 @@ paths:
   /categories:
     get:
       tags: [Categories]
-      summary: Get all categories (@todo)
-      description: Returns all product categories. @todo - CategoriesController.getAll() stub exists but is not implemented. The controller is also missing @RestController, @RequestMapping, and @CrossOrigin annotations.
+      summary: Get all categories
+      description: Returns all product categories.
       operationId: getAllCategories
       security: []
       responses:
@@ -566,8 +543,8 @@ paths:
 
     post:
       tags: [Categories]
-      summary: Add category - Admin only (@todo)
-      description: Create a new category. Requires ROLE_ADMIN. @todo - CategoriesController.addCategory() stub exists but is not implemented.
+      summary: Add category - Admin only
+      description: Create a new category. Requires ROLE_ADMIN.
       operationId: addCategory
       security:
         - bearerAuth: []
@@ -578,7 +555,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Category'
       responses:
-        '200':
+        '201':
           description: Category created
           content:
             application/json:
@@ -592,8 +569,8 @@ paths:
   /categories/{id}:
     get:
       tags: [Categories]
-      summary: Get category by ID (@todo)
-      description: Returns a single category by ID. @todo - CategoriesController.getById() stub exists but is not implemented.
+      summary: Get category by ID
+      description: Returns a single category by ID.
       operationId: getCategoryById
       security: []
       parameters:
@@ -615,8 +592,8 @@ paths:
 
     put:
       tags: [Categories]
-      summary: Update category - Admin only (@todo)
-      description: Update a category by ID. Requires ROLE_ADMIN. @todo - CategoriesController.updateCategory() stub exists but is not implemented.
+      summary: Update category - Admin only
+      description: Update a category by ID. Requires ROLE_ADMIN.
       operationId: updateCategory
       security:
         - bearerAuth: []
@@ -635,6 +612,10 @@ paths:
       responses:
         '200':
           description: Category updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
         '401':
           description: Missing or invalid token
         '403':
@@ -644,8 +625,8 @@ paths:
 
     delete:
       tags: [Categories]
-      summary: Delete category - Admin only (@todo)
-      description: Delete a category by ID. Requires ROLE_ADMIN. @todo - CategoriesController.deleteCategory() stub exists but is not implemented.
+      summary: Delete category - Admin only
+      description: Delete a category by ID. Requires ROLE_ADMIN. The database does not allow deleting a category that still has products.
       operationId: deleteCategory
       security:
         - bearerAuth: []
@@ -656,7 +637,7 @@ paths:
           schema:
             type: integer
       responses:
-        '200':
+        '204':
           description: Category deleted
         '401':
           description: Missing or invalid token
@@ -668,8 +649,8 @@ paths:
   /categories/{categoryId}/products:
     get:
       tags: [Categories]
-      summary: Get products in a category (@todo)
-      description: Returns all products belonging to the given category. @todo - CategoriesController.getProductsById() stub exists but is not implemented.
+      summary: Get products in a category
+      description: Returns all products belonging to the given category.
       operationId: getProductsByCategory
       security: []
       parameters:
@@ -696,8 +677,8 @@ paths:
   /cart:
     get:
       tags: [Shopping Cart]
-      summary: Get current user's cart (@todo)
-      description: Returns the full shopping cart for the logged-in user, including all items and the computed total. @todo - ShoppingCartController.getCart() stub exists but is not implemented. Controller is also missing @RestController, @RequestMapping, and @CrossOrigin annotations.
+      summary: Get current user's cart
+      description: Returns the full shopping cart for the logged-in user, including all items and the computed total.
       operationId: getCart
       security:
         - bearerAuth: []
@@ -713,22 +694,26 @@ paths:
 
     delete:
       tags: [Shopping Cart]
-      summary: Clear cart (@todo)
-      description: Deletes all items from the current user's cart. @todo - ShoppingCartController clear cart method is not yet implemented.
+      summary: Clear cart
+      description: Deletes all items from the current user's cart.
       operationId: clearCart
       security:
         - bearerAuth: []
       responses:
         '200':
-          description: Cart cleared
+          description: The cart, now empty
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingCart'
         '401':
           description: Unauthorized - must be logged in
 
   /cart/products/{productId}:
     post:
       tags: [Shopping Cart]
-      summary: Add product to cart (@todo)
-      description: Adds a product to the cart with quantity 1. If the product is already in the cart, increments the quantity by 1. No request body needed - the product ID is in the URL. @todo - ShoppingCartController add-product method is not yet implemented.
+      summary: Add product to cart
+      description: Adds a product to the cart with quantity 1. If the product is already in the cart, increments the quantity by 1. No request body needed - the product ID is in the URL.
       operationId: addProductToCart
       security:
         - bearerAuth: []
@@ -739,23 +724,21 @@ paths:
           description: ID of the product to add
           schema:
             type: integer
-          example: 15
+          example: 8
       responses:
-        '200':
-          description: Product added or quantity incremented
+        '201':
+          description: Product added. Returns the whole updated cart.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCartItem'
+                $ref: '#/components/schemas/ShoppingCart'
         '401':
           description: Unauthorized - must be logged in
-        '404':
-          description: Product not found
 
     put:
       tags: [Shopping Cart]
-      summary: Update cart item quantity (@todo)
-      description: Sets a new quantity for a product already in the cart. The product must already be in the cart. @todo - ShoppingCartController update-item method is not yet implemented.
+      summary: Update cart item quantity
+      description: Sets a new quantity for a product already in the cart. If the product isn't in the cart, nothing changes.
       operationId: updateCartItem
       security:
         - bearerAuth: []
@@ -766,7 +749,7 @@ paths:
           description: ID of the product to update
           schema:
             type: integer
-          example: 15
+          example: 8
       requestBody:
         required: true
         content:
@@ -777,23 +760,46 @@ paths:
               quantity: 3
       responses:
         '200':
-          description: Cart item updated
+          description: The updated cart
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ShoppingCartItem'
+                $ref: '#/components/schemas/ShoppingCart'
         '401':
           description: Unauthorized - must be logged in
-        '404':
-          description: Product not in cart
+
+    delete:
+      tags: [Shopping Cart]
+      summary: Remove one product from the cart
+      description: Removes the product, whatever its quantity, and leaves the rest of the cart alone. If the product isn't in the cart, nothing changes.
+      operationId: removeProductFromCart
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          description: ID of the product to remove
+          schema:
+            type: integer
+          example: 8
+      responses:
+        '200':
+          description: The updated cart
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShoppingCart'
+        '401':
+          description: Unauthorized - must be logged in
 
   # ========== PROFILE ==========
 
   /profile:
     get:
       tags: [Profile]
-      summary: Get current user's profile (@todo)
-      description: Returns the profile for the currently logged-in user. @todo - ProfileController is not yet implemented.
+      summary: Get current user's profile
+      description: Returns the profile for the currently logged-in user.
       operationId: getProfile
       security:
         - bearerAuth: []
@@ -806,11 +812,13 @@ paths:
                 $ref: '#/components/schemas/Profile'
         '401':
           description: Unauthorized - must be logged in
+        '404':
+          description: Profile not found
 
     put:
       tags: [Profile]
-      summary: Update current user's profile (@todo)
-      description: Updates the profile for the currently logged-in user. @todo - ProfileController is not yet implemented.
+      summary: Update current user's profile
+      description: Updates the profile for the currently logged-in user.
       operationId: updateProfile
       security:
         - bearerAuth: []
@@ -829,19 +837,21 @@ paths:
                 $ref: '#/components/schemas/Profile'
         '401':
           description: Unauthorized - must be logged in
+        '404':
+          description: Profile not found
 
   # ========== ORDERS ==========
 
   /orders:
     post:
       tags: [Orders]
-      summary: Checkout - create order from cart (@todo)
-      description: Converts the current user's shopping cart into a new order. Creates a record in the orders table and one order line item per cart item, then clears the cart. No request body required. @todo - OrdersController does not yet exist and must be created from scratch.
+      summary: Checkout - create order from cart
+      description: Converts the current user's shopping cart into a new order. Saves the order and one line item for each product in the cart, then clears the cart. If any step fails, everything is undone. No request body required.
       operationId: checkout
       security:
         - bearerAuth: []
       responses:
-        '200':
+        '201':
           description: Order created and cart cleared
           content:
             application/json:
