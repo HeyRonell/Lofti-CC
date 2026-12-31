@@ -262,7 +262,8 @@ VALUES  ('Red Evening Dress', 149.99, 1, 'Floor-length dress with a full skirt.'
         ('Baggy Trousers', 54.99, 2, 'Loose trousers with a belted waist.', 'full-baggy-trousers.jpg', 30, 0, 'Black'),
         ('Baggy Wide-Leg Jeans', 73.99, 2, 'Faded blue denim with an extra wide leg.', 'full-baggy-wide-jeans.jpg', 35, 0, 'Blue'),
         ('Cargo Jeans', 76.99, 2, 'Light wash denim with side pockets.', 'full-cargo-jeans.jpg', 30, 0, 'Blue'),
-        ('Side-Slit Mini Skirt', 41.99, 2, 'Fitted mini skirt with a small side slit.', 'full-side-slit-skirt.jpg', 30, 1, 'Black');
+        ('Side-Slit Mini Skirt', 41.99, 2, 'Fitted mini skirt with a small side slit.', 'full-side-slit-skirt.jpg', 30, 1, 'Black'),
+        ('Black Logo Hoodie', 59.99, 1, 'Black pullover with a script chest logo.', 'full-black-logo-hoodie.jpg', 35, 1, 'Black');
 
 -- add shopping cart items
 INSERT INTO shopping_cart (user_id, product_id, quantity)
