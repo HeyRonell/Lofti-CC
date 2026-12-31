@@ -45,8 +45,8 @@ public class UserService
 
     public User create(User user)
     {
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepository.save(user);
+        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(); // creates the tool used to hide the password
+        user.setPassword(passwordEncoder.encode(user.getPassword())); //this swaps the real pass with the long hashed one
+        return userRepository.save(user); // saves only the user and the hash goes into the database.
     }
 }

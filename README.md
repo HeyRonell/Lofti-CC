@@ -16,6 +16,7 @@ I built it as my solo capstone project for Year Up United's Software Career Path
 - Change quantities, remove one item or clear the whole cart
 - View and update their profile
 - Check out on the website, which turns their cart into an order
+- See their past orders, with the prices they paid
 
 **Admins can also**
 - Add, edit and delete categories and products
@@ -44,9 +45,9 @@ The admin features work in the API and are tested in Insomnia. The website doesn
 
 ![Order confirmation page](docs/screenshots/order.png)
 
-**Profile**
+**Profile and order history**
 
-![User profile page](docs/screenshots/profile.png)
+![User profile page with the order history under it](docs/screenshots/profile.png)
 
 **All 142 Insomnia tests passing**
 
@@ -64,6 +65,7 @@ The class provided a plain starter website. The new design is inspired by UNIQLO
 - A cart with quantity and remove buttons
 - A sign-up form that checks that both passwords match
 - Checkout with an order confirmation
+- Order history under the profile
 - A greeting that uses the first name from the shopper's profile
 - Small animations, which turn off for people who prefer less motion
 - A layout that works on phones, tablets and computers
@@ -152,6 +154,7 @@ Both fixes have unit tests so the bugs can't quietly come back.
 | GET | `/profile` | View your profile | Logged in |
 | PUT | `/profile` | Update your profile | Logged in |
 | POST | `/orders` | Check out | Logged in |
+| GET | `/orders` | View your past orders | Logged in |
 
 ### Interactive API docs
 
@@ -251,6 +254,7 @@ classDiagram
     class OrderController:::added {
         <<new>>
         +checkout() Order
+        +getOrders() List~OrderDetails~
     }
     class ProfileController:::added {
         <<new>>
@@ -282,6 +286,7 @@ classDiagram
     class OrderService:::added {
         <<new>>
         +checkout() Order
+        +getOrderHistory() List~OrderDetails~
     }
     class ProfileService:::updated {
         <<updated>>
@@ -300,9 +305,11 @@ classDiagram
     }
     class OrderRepository:::added {
         <<new>>
+        +findByUserIdOrderByOrderIdDesc() List~Order~
     }
     class OrderLineItemRepository:::added {
         <<new>>
+        +findByOrderId() List~OrderLineItem~
     }
     class ProfileRepository:::starter {
         <<starter>>
@@ -316,6 +323,7 @@ classDiagram
 
     OrderService --> ShoppingCartService
     OrderService --> ProfileService
+    OrderService --> ProductService
     ShoppingCartService --> ProductService
 
     CategoryService --> CategoryRepository
@@ -334,7 +342,7 @@ To keep the diagram easy to read, updated classes list only the methods I wrote 
 
 **The data they use**
 
-`CartItem` is a saved row in the database. `ShoppingCart` and `ShoppingCartItem` are built from those rows when someone opens their cart.
+`CartItem` is a saved row in the database. `ShoppingCart` and `ShoppingCartItem` are built from those rows when someone opens their cart. In the same way, `OrderDetails` and `OrderedProduct` are built from saved orders when someone opens their order history.
 
 ```mermaid
 ---
@@ -364,6 +372,19 @@ classDiagram
         -BigDecimal salesPrice
         -int quantity
         -BigDecimal discount
+    }
+    class OrderDetails:::added {
+        <<new>>
+        -Order order
+        -List products
+        +getTotal() BigDecimal
+    }
+    class OrderedProduct:::added {
+        <<new>>
+        -Product product
+        -int quantity
+        -BigDecimal salesPrice
+        +getLineTotal() BigDecimal
     }
     class User:::starter {
         <<starter>>
@@ -413,6 +434,9 @@ classDiagram
     User "1" -- "0..*" CartItem : saves
     Order "1" *-- "1..*" OrderLineItem : contains
     OrderLineItem "0..*" --> "1" Product : productId
+    OrderDetails "1" --> "1" Order : order
+    OrderDetails "1" *-- "1..*" OrderedProduct : products
+    OrderedProduct "0..*" --> "1" Product : product
     CartItem "0..*" --> "1" Product : productId
     ShoppingCart "1" *-- "0..*" ShoppingCartItem : items
     ShoppingCartItem "0..*" --> "1" Product : product
@@ -477,12 +501,11 @@ In order of priority:
 
 1. **Input validation.** Return a clear message when a field is missing or too long, or when a cart quantity is zero or less.
 2. **Admin pages on the website.** The API already lets admins manage products and categories, so the website needs pages for it.
-3. **Order history.** Let shoppers see their past orders.
-4. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
-5. **Search in the API.** The website loads every product and searches through them itself. A bigger store should search in the database.
-6. **Clothing types in the database.** The website sorts products into types by their names. Saving the type with each product would be more reliable.
-7. **Faster carts.** Load all the products in a cart with one database query instead of one query per item.
-8. **Payments and shipping costs.**
+3. **Stock tracking.** Lower the stock at checkout and stop orders for items that are sold out.
+4. **Search in the API.** The website loads every product and searches through them itself. A bigger store should search in the database.
+5. **Clothing types in the database.** The website sorts products into types by their names. Saving the type with each product would be more reliable.
+6. **Faster carts and order history.** Load all the products with one database query instead of one query per item.
+7. **Payments and shipping costs.**
 
 ## Credits
 

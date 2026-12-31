@@ -6,6 +6,8 @@ import org.yearup.models.*;
 import org.yearup.repository.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class OrderService
@@ -15,17 +17,20 @@ public class OrderService
     private final OrderLineItemRepository orderLineItemRepository;
     private final ShoppingCartService shoppingCartService;
     private final ProfileService profileService;
+    private final ProductService productService;
 
 //    Constructor injection for spring to provide this information
     public OrderService(OrderRepository orderRepository,
                         OrderLineItemRepository orderLineItemRepository,
                         ShoppingCartService shoppingCartService,
-                        ProfileService profileService) {
+                        ProfileService profileService,
+                        ProductService productService) {
 
         this.orderRepository = orderRepository;
         this.orderLineItemRepository = orderLineItemRepository;
         this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
+        this.productService = productService;
 
     }
 
@@ -68,5 +73,27 @@ public class OrderService
 
         shoppingCartService.clearCart(userId);
         return saved;
+    }
+
+    // every past order for one user, newest first
+    public List<OrderDetails> getOrderHistory(int userId)
+    {
+        List<OrderDetails> history = new ArrayList<>();
+
+        for (Order order : orderRepository.findByUserIdOrderByOrderIdDesc(userId))
+        {
+            OrderDetails details = new OrderDetails(order);
+
+            // look up each product, so the website has its name and photo
+            for (OrderLineItem line : orderLineItemRepository.findByOrderId(order.getOrderId()))
+            {
+                Product product = productService.getById(line.getProductId());
+                details.add(new OrderedProduct(product, line.getQuantity(), line.getSalesPrice()));
+            }
+
+            history.add(details);
+        }
+
+        return history;
     }
 }
