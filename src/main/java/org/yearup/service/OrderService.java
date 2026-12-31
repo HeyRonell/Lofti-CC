@@ -12,14 +12,14 @@ import java.util.List;
 @Service
 public class OrderService
 {
-    // Fields
+    // what checkout and order history need to do their work
     private final OrderRepository orderRepository;
     private final OrderLineItemRepository orderLineItemRepository;
     private final ShoppingCartService shoppingCartService;
     private final ProfileService profileService;
     private final ProductService productService;
 
-//    Constructor injection for spring to provide this information
+    // Spring passes these in when the app starts
     public OrderService(OrderRepository orderRepository,
                         OrderLineItemRepository orderLineItemRepository,
                         ShoppingCartService shoppingCartService,

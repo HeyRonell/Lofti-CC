@@ -11,7 +11,7 @@ import org.yearup.repository.ShoppingCartRepository;
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
+    // cart rows only hold product IDs, so ProductService looks up the products
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
@@ -21,6 +21,7 @@ public class ShoppingCartService
         this.productService = productService;
     }
 
+    // builds the cart from the user's saved rows
     public ShoppingCart getByUserId(int userId)
     {
         ShoppingCart cart = new ShoppingCart();
@@ -31,17 +32,15 @@ public class ShoppingCartService
             item.setQuantity(row.getQuantity());
             cart.add(item);
         }
-        // load the user's cart rows, look up each product, and build the ShoppingCart
         return cart;
     }
 
-    // add additional methods here
-
+    // adds the product, or one more if it is already in the cart
     public ShoppingCart addProduct(int userId, int productId) {
 
         CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
-        if (row == null) { //this will create a new row and set the user/product id
+        if (row == null) { // not in the cart yet, so start a new row
             row = new CartItem();
             row.setUserId(userId);
             row.setProductId(productId);

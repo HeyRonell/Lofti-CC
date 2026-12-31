@@ -17,6 +17,8 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
+    // null means that filter wasn't used
+    // the starter code also kept only featured products, which hid most of the store
     public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
     {
         List<Product> products = categoryId != null
@@ -27,8 +29,7 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .toList(); // for this one, we removed the product::isFeatured because it would drop all of the
-                                    //non-featured items.
+                       .toList();
     }
 
     public List<Product> listByCategoryId(int categoryId)

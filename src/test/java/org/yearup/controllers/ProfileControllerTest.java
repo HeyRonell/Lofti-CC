@@ -34,7 +34,7 @@ class ProfileControllerTest
     @BeforeEach
     public void setUpUser()
     {
-        // delete whichever line your getUserId() helper doesn't use
+        // two ways to look up the user, so the test works with either one
         when(userService.getIdByUsername("ron")).thenReturn(4);
         when(userService.getByUserName("ron")).thenReturn(new User(4, "ron", "", "ROLE_USER"));
     }

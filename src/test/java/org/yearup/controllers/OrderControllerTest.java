@@ -40,7 +40,7 @@ class OrderControllerTest
         when(userService.getByUserName("ron")).thenReturn(new User(4, "ron", "", "ROLE_USER"));
         when(userService.getByUserName("george")).thenReturn(new User(3, "george", "", "ROLE_USER"));
 
-        // only needed if you later switch getUserId() to getIdByUsername()
+        // another way to look up the ID, in case the controller changes
         when(userService.getIdByUsername("ron")).thenReturn(4);
         when(userService.getIdByUsername("george")).thenReturn(3);
     }

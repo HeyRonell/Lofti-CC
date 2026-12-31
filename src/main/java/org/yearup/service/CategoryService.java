@@ -18,26 +18,25 @@ public class CategoryService
 
     public List<Category> getAllCategories()
     {
-        // get all categories
         return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
     {
-        // get category by id. Otherwise, we will return null.
+        // null means the category wasn't found
         return categoryRepository.findById(categoryId).orElse(null);
     }
 
     public Category create(Category category)
     {
-        // create a new category
+        // an ID of 0 tells JPA to add a new row instead of changing an existing one
         category.setCategoryId(0);
         return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
+        // change the saved category, so its ID always stays the same
         Category existing = categoryRepository.findById(categoryId).orElseThrow();
         existing.setName(category.getName());
         existing.setDescription(category.getDescription());
@@ -46,10 +45,9 @@ public class CategoryService
 
     public void delete(int categoryId)
     {
-        // Find the existing category or throw a 404 exception.
+        // the controller already checked that the category exists
         Category existingCategory = getById(categoryId);
 
-        // Delete the category from the database.
         categoryRepository.delete(existingCategory);
     }
 }

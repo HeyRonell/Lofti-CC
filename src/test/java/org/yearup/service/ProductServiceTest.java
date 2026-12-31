@@ -41,10 +41,10 @@ class ProductServiceTest
         Product notFeatured = new Product(2, "Gray Hoodie", new BigDecimal("49.99"), 1, "", "Gray", 40, false, "");
         when(productRepository.findAll()).thenReturn(List.of(featured, notFeatured));
 
-        // act These are values we search for. Null being what the user doesn't fill out and bigDecimal is what the filter is checking for.
+        // act - only a minimum price of 60 is set; null means that filter is not used
         List<Product> actual = productService.search(null, new BigDecimal("60.00"), null, null);
 
-        // assert first one checks to see how many return the second will check for the name to see if it matches.
+        // assert - only one product costs 60 or more, and it is the jacket
         assertEquals(1, actual.size(), "Because non-featured products should be returned too.");
         assertEquals("Denim Jacket", actual.get(0).getName(), "Because non-featured products should be returned too.");
     }
@@ -62,7 +62,6 @@ class ProductServiceTest
         Product actual = productService.update(1, changes);
 
         // assert
-        // TODO (you): check that actual's stock is 100
         assertEquals(100, actual.getStock(), "should push out 100.");
     }
 }

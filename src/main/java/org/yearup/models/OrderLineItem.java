@@ -24,7 +24,7 @@ public class OrderLineItem {
     private int quantity;
     private BigDecimal discount = BigDecimal.ZERO;
 
-//    Getters and Setters Below
+    // getters and setters
 
     public int getOrderLineItemId() {
         return orderLineItemId;

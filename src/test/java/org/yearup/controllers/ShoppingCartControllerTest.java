@@ -35,12 +35,10 @@ class ShoppingCartControllerTest
     @BeforeEach
     public void setUpUsers()
     {
-        // used if getUserId() calls userService.getIdByUsername(...)
+        // two ways to look up the user, so the test works with either one
         when(userService.getIdByUsername("ron")).thenReturn(4);
         when(userService.getIdByUsername("george")).thenReturn(3);
 
-        // used if getUserId() calls userService.getByUserName(...)
-        // you can delete whichever pair your controller doesn't use
         when(userService.getByUserName("ron")).thenReturn(new User(4, "ron", "", "ROLE_USER"));
         when(userService.getByUserName("george")).thenReturn(new User(3, "george", "", "ROLE_USER"));
     }

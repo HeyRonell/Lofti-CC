@@ -46,11 +46,11 @@ public class OrderController {
         return orderService.getOrderHistory(getUserId(principal));
     }
 
-    // Additional methods
+    // finds the logged-in user's ID
     private int getUserId(Principal principal)
     {
-        String userName = principal.getName(); // token holding the username
-        User user = userService.getByUserName(userName); // find the full user in the DB
+        String userName = principal.getName(); // the token tells us who is logged in
+        User user = userService.getByUserName(userName); // look up the rest of their account
         return user.getId();
     }
 }

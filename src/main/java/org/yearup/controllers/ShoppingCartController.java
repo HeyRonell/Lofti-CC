@@ -14,15 +14,14 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
-// convert this class to a REST controller
-// only logged in users should have access to these actions
+// Only logged-in users can use the cart, and each user only sees their own
 @RestController
 @RequestMapping("cart")
-@CrossOrigin // lets the website call this api from a different port
-@PreAuthorize("isAuthenticated()") // checks for logged-in user
+@CrossOrigin // lets the website call this API from a different port
+@PreAuthorize("isAuthenticated()") // the user must be logged in
 public class ShoppingCartController
 {
-    // a shopping cart controller depends on the service layer
+    // the services do the work; this class handles the requests
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
@@ -31,11 +30,10 @@ public class ShoppingCartController
         this.userService = userService;
     }
 
-    // each method in this controller requires a Principal object as a parameter
+    // Principal is the logged-in user. Spring fills it in from the token.
     @GetMapping
     public ShoppingCart getCart(Principal principal)
     {
-        // use the shoppingCartService to get all items in the cart and return the cart
         return shoppingCartService.getByUserId(getUserId(principal));
     }
 
@@ -63,11 +61,11 @@ public class ShoppingCartController
         return shoppingCartService.clearCart(getUserId(principal));
     }
 
-    // Additional methods
+    // finds the logged-in user's ID
     private int getUserId(Principal principal)
     {
-        String userName = principal.getName(); // token holding the username
-        User user = userService.getByUserName(userName); // find the full user in the DB
+        String userName = principal.getName(); // the token tells us who is logged in
+        User user = userService.getByUserName(userName); // look up the rest of their account
         return user.getId();
     }
 

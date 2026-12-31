@@ -5,12 +5,12 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Entity // objects in this class are rows in our tables
-@Table(name = "orders") // assigning the name of the table
+@Entity // each Order object is one row in the table
+@Table(name = "orders") // the name of the table
 public class Order {
-    @Id // this field is our primary key
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // database creates this
-    @Column(name = "order_id") // this tells us it goes with the designated column. In this case, its order_id
+    @Id // the primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // the database creates this number
+    @Column(name = "order_id") // the name of the matching column
     private int orderId;
 
     @Column(name = "user_id")
@@ -25,7 +25,7 @@ public class Order {
     @Column(name = "shipping_amount")
     private BigDecimal shippingAmount = BigDecimal.ZERO;
 
-//    Getters/Setters below
+    // getters and setters
 
     public int getOrderId() {
         return orderId;
