@@ -6,11 +6,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Order;
+import org.yearup.models.OrderDetails;
 import org.yearup.models.User;
 import org.yearup.service.OrderService;
 import org.yearup.service.UserService;
 
 import java.security.Principal;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -84,5 +86,19 @@ class OrderControllerTest
         // act + assert
         assertSame(ronsOrder, controller.checkout(ron).getBody(), "Because ron should check out his own cart.");
         assertSame(georgesOrder, controller.checkout(george).getBody(), "Because george should check out his own cart.");
+    }
+
+    @Test
+    public void getOrders_shouldReturn_eachUsersOwnOrders()
+    {
+        // arrange - two users with two different histories
+        List<OrderDetails> ronsOrders = List.of(new OrderDetails(new Order()));
+        List<OrderDetails> georgesOrders = List.of();
+        when(orderService.getOrderHistory(4)).thenReturn(ronsOrders);
+        when(orderService.getOrderHistory(3)).thenReturn(georgesOrders);
+
+        // act + assert
+        assertSame(ronsOrders, controller.getOrders(ron), "Because ron should see his own orders.");
+        assertSame(georgesOrders, controller.getOrders(george), "Because george should see his own orders.");
     }
 }

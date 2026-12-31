@@ -9,6 +9,7 @@ import org.yearup.models.Order;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -88,6 +89,26 @@ class OrderRepositoryTest
     {
         // act + assert
         assertTrue(orderRepository.findById(9999).isEmpty(), "Because order 9999 does not exist.");
+    }
+
+    @Test
+    public void findByUserId_shouldReturn_onlyThatUsersOrders_newestFirst()
+    {
+        // arrange - two orders for user 1 and one for user 2
+        int first = orderRepository.save(newOrder()).getOrderId();
+        int second = orderRepository.save(newOrder()).getOrderId();
+        Order someoneElses = newOrder();
+        someoneElses.setUserId(2);
+        orderRepository.save(someoneElses);
+        sendToDatabase();
+
+        // act
+        List<Order> actual = orderRepository.findByUserIdOrderByOrderIdDesc(1);
+
+        // assert
+        assertEquals(2, actual.size(), "Because the third order belongs to user 2.");
+        assertEquals(second, actual.get(0).getOrderId(), "Because the newest order comes first.");
+        assertEquals(first, actual.get(1).getOrderId());
     }
 
     @Test

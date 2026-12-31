@@ -87,6 +87,21 @@ class OrderLineItemRepositoryTest
     }
 
     @Test
+    public void findByOrderId_shouldReturn_onlyThatOrdersLineItems()
+    {
+        // arrange - two line items for order 12 and one for order 13
+        orderLineItemRepository.save(newLine(8, "79.99", 2));
+        orderLineItemRepository.save(newLine(42, "34.99", 1));
+        OrderLineItem otherOrder = newLine(10, "24.99", 1);
+        otherOrder.setOrderId(13);
+        orderLineItemRepository.save(otherOrder);
+        sendToDatabase();
+
+        // act + assert
+        assertEquals(2, orderLineItemRepository.findByOrderId(12).size(), "Because the third line is in order 13.");
+    }
+
+    @Test
     public void lineItem_shouldUse_theSameTableAndColumnNamesAsTheRealDatabase()
     {
         // arrange

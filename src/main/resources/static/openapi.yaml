@@ -30,7 +30,7 @@ tags:
   - name: Profile
     description: Manage the authenticated user's profile
   - name: Orders
-    description: Turn the cart into an order
+    description: Turn the cart into an order, and see past orders
 
 components:
 
@@ -293,6 +293,41 @@ components:
           type: number
           format: decimal
           example: 0.00
+
+    OrderDetails:
+      type: object
+      description: A past order with its products and total
+      properties:
+        order:
+          $ref: '#/components/schemas/Order'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderedProduct'
+        total:
+          type: number
+          format: decimal
+          description: The sum of every line total
+          example: 159.98
+
+    OrderedProduct:
+      type: object
+      description: One product inside a past order
+      properties:
+        product:
+          $ref: '#/components/schemas/Product'
+        quantity:
+          type: integer
+          example: 2
+        salesPrice:
+          type: number
+          format: decimal
+          description: The price when it was bought, which may differ from today's price
+          example: 79.99
+        lineTotal:
+          type: number
+          format: decimal
+          example: 159.98
 
     ErrorResponse:
       type: object
@@ -843,6 +878,25 @@ paths:
   # ========== ORDERS ==========
 
   /orders:
+    get:
+      tags: [Orders]
+      summary: Get current user's order history
+      description: Returns the logged-in user's past orders, newest first. The list is empty if they haven't ordered anything.
+      operationId: getOrders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The user's past orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderDetails'
+        '401':
+          description: Unauthorized - must be logged in
+
     post:
       tags: [Orders]
       summary: Checkout - create order from cart

@@ -146,10 +146,14 @@ class CategoryServiceTest
     @Test
     public void delete_shouldDelete_theCategoryWithThatId()
     {
-        // act - there is nothing to arrange, because delete() doesn't look anything up
+        // arrange - delete() looks the category up first, so the fake repository needs one to find
+        Category hats = new Category(4, "Hats", "Caps and beanies");
+        when(categoryRepository.findById(4)).thenReturn(Optional.of(hats));
+
+        // act
         categoryService.delete(4);
 
-        // assert - delete() returns nothing, so check that the repository was told to delete ID 4
-        verify(categoryRepository).deleteById(4);
+        // assert - delete() returns nothing, so check that the repository was told to delete that category
+        verify(categoryRepository).delete(hats);
     }
 }

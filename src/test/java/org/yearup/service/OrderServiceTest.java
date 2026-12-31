@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 import org.yearup.models.Order;
+import org.yearup.models.OrderDetails;
 import org.yearup.models.OrderLineItem;
 import org.yearup.models.Product;
 import org.yearup.models.Profile;
@@ -21,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.inOrder;
@@ -32,15 +34,16 @@ import static org.mockito.Mockito.when;
 
 class OrderServiceTest
 {
-    // The four things the service depends on are fake, so no database is needed
+    // The five things the service depends on are fake, so no database is needed
     private final OrderRepository orderRepository = mock(OrderRepository.class);
     private final OrderLineItemRepository orderLineItemRepository = mock(OrderLineItemRepository.class);
     private final ShoppingCartService shoppingCartService = mock(ShoppingCartService.class);
     private final ProfileService profileService = mock(ProfileService.class);
+    private final ProductService productService = mock(ProductService.class);
 
     // The service is real, because it is the thing being tested
     private final OrderService orderService = new OrderService(orderRepository, orderLineItemRepository,
-            shoppingCartService, profileService);
+            shoppingCartService, profileService, productService);
 
     // Runs before every test: user 4 has an address and two products in the cart
     @BeforeEach
@@ -171,5 +174,45 @@ class OrderServiceTest
         // tells @Transactional to undo the order
         assertThrows(IllegalStateException.class, () -> orderService.checkout(4));
         verify(shoppingCartService, never()).clearCart(anyInt());
+    }
+
+    // ---------- order history ----------
+
+    @Test
+    public void getOrderHistory_shouldReturn_eachOrderWithItsProductsAndTotal()
+    {
+        // arrange - one order with two jackets. They cost 79.99 then, but 99.99 now.
+        Order order = new Order();
+        order.setOrderId(12);
+        OrderLineItem line = new OrderLineItem();
+        line.setOrderId(12);
+        line.setProductId(8);
+        line.setQuantity(2);
+        line.setSalesPrice(new BigDecimal("79.99"));
+        Product jacket = new Product(8, "Jacket", new BigDecimal("99.99"), 1, "", "", 10, false, "");
+
+        when(orderRepository.findByUserIdOrderByOrderIdDesc(4)).thenReturn(List.of(order));
+        when(orderLineItemRepository.findByOrderId(12)).thenReturn(List.of(line));
+        when(productService.getById(8)).thenReturn(jacket);
+
+        // act
+        List<OrderDetails> history = orderService.getOrderHistory(4);
+
+        // assert
+        assertEquals(1, history.size());
+        assertEquals(12, history.get(0).getOrder().getOrderId());
+        assertEquals("Jacket", history.get(0).getProducts().get(0).getProduct().getName());
+        assertEquals(2, history.get(0).getProducts().get(0).getQuantity());
+        assertEquals(new BigDecimal("159.98"), history.get(0).getTotal(), "Because it should use the price they paid.");
+    }
+
+    @Test
+    public void getOrderHistory_shouldReturn_anEmptyList_whenThereAreNoOrders()
+    {
+        // arrange
+        when(orderRepository.findByUserIdOrderByOrderIdDesc(4)).thenReturn(List.of());
+
+        // act + assert
+        assertTrue(orderService.getOrderHistory(4).isEmpty(), "Because user 4 hasn't ordered anything.");
     }
 }
