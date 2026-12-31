@@ -34,20 +34,27 @@ public class OrderService
 
     }
 
-    // if any step fails, everything is undone, so there is never half an order
+    // favorite line of code
+
+    // @Transactional makes it all or nothing: if any step fails, everything is undone,
+    // so a customer never ends up with half an order, or an empty cart and no order
     @Transactional
     public Order checkout(int userId)
     {
+        // userId comes from the login token, so people can only check out their own cart
         ShoppingCart cart = shoppingCartService.getByUserId(userId);
 
-        // nothing to buy: the controller turns this null into a 400
+        // nothing to buy, so stop here; the controller turns this null into a 400 error
         if (cart.getItems().isEmpty())
         {
             return null;
         }
 
+        // get the profile, because that is where the shipping address is
         Profile profile = profileService.getByUserId(userId);
 
+        // creating the order: who bought it, when, and where it is going
+        // the address is copied in, so old orders stay right even if the customer moves
         Order order = new Order();
         order.setUserId(userId);
         order.setDate(LocalDateTime.now());
@@ -56,22 +63,30 @@ public class OrderService
         order.setState(profile.getState());
         order.setZip(profile.getZip());
 
-
-        // save first, because the line items need the new order's ID
+        // save the order before its items: the database creates the order ID here,
+        // and every item in the loop needs the ID
         Order saved = orderRepository.save(order);
 
+        // go through the cart, and turn each product into a line item
         for (ShoppingCartItem item : cart.getItems().values())
         {
             OrderLineItem newItem = new OrderLineItem();
             newItem.setProductId(item.getProductId());
+
+            // the price is copied too, so old orders show what the customer really paid
             newItem.setSalesPrice(item.getProduct().getPrice());
             newItem.setQuantity(item.getQuantity());
+
+            // this ID connects the item to its order
             newItem.setOrderId(saved.getOrderId());
 
             orderLineItemRepository.save(newItem);
         }
 
+        // empty the cart, but only now that everything is saved
         shoppingCartService.clearCart(userId);
+
+        // the controller sends the finished order back to the website
         return saved;
     }
 
