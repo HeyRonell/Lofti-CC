@@ -37,23 +37,27 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(getUserId(principal));
     }
 
+    // size is optional, like /cart/products/8?size=M, so products without sizes still work
     @PostMapping("products/{productId}")
-    public ResponseEntity<ShoppingCart> addToCart(Principal principal, @PathVariable int productId) {
+    public ResponseEntity<ShoppingCart> addToCart(Principal principal, @PathVariable int productId,
+                                                  @RequestParam(defaultValue = "") String size) {
 
         int userId = getUserId(principal);
 
-        ShoppingCart cart = shoppingCartService.addProduct(getUserId(principal), productId);
+        ShoppingCart cart = shoppingCartService.addProduct(getUserId(principal), productId, size);
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
     @PutMapping("products/{productId}")
-    public ShoppingCart updateCart(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item) {
-        return shoppingCartService.updateQuantity(getUserId(principal), productId, item.getQuantity());
+    public ShoppingCart updateCart(Principal principal, @PathVariable int productId,
+                                   @RequestParam(defaultValue = "") String size, @RequestBody ShoppingCartItem item) {
+        return shoppingCartService.updateQuantity(getUserId(principal), productId, size, item.getQuantity());
     }
 
     @DeleteMapping("/products/{productId}")
-    public ShoppingCart removeFromCart(Principal principal, @PathVariable int productId) {
-        return  shoppingCartService.removeProduct(getUserId(principal), productId);
+    public ShoppingCart removeFromCart(Principal principal, @PathVariable int productId,
+                                       @RequestParam(defaultValue = "") String size) {
+        return  shoppingCartService.removeProduct(getUserId(principal), productId, size);
     }
 
     @DeleteMapping

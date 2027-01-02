@@ -71,6 +71,7 @@ class OrderServiceTest
         ShoppingCartItem item = new ShoppingCartItem();
         item.setProduct(new Product(productId, "Product " + productId, new BigDecimal(price), 1, "", "", 10, false, ""));
         item.setQuantity(quantity);
+        item.setSize("M");
         return item;
     }
 
@@ -125,6 +126,7 @@ class OrderServiceTest
         assertEquals(12, jacket.getOrderId(), "Because it should be linked to the new order.");
         assertEquals(new BigDecimal("79.99"), jacket.getSalesPrice(), "Because this is the price of one, not two.");
         assertEquals(2, jacket.getQuantity());
+        assertEquals("M", jacket.getSize(), "Because the order should remember the size.");
 
         OrderLineItem sandals = lines.stream().filter(line -> line.getProductId() == 42).findFirst().orElseThrow();
         assertEquals(12, sandals.getOrderId(), "Because it should be linked to the new order.");
@@ -188,6 +190,7 @@ class OrderServiceTest
         line.setOrderId(12);
         line.setProductId(8);
         line.setQuantity(2);
+        line.setSize("M");
         line.setSalesPrice(new BigDecimal("79.99"));
         Product jacket = new Product(8, "Jacket", new BigDecimal("99.99"), 1, "", "", 10, false, "");
 
@@ -203,6 +206,7 @@ class OrderServiceTest
         assertEquals(12, history.get(0).getOrder().getOrderId());
         assertEquals("Jacket", history.get(0).getProducts().get(0).getProduct().getName());
         assertEquals(2, history.get(0).getProducts().get(0).getQuantity());
+        assertEquals("M", history.get(0).getProducts().get(0).getSize());
         assertEquals(new BigDecimal("159.98"), history.get(0).getTotal(), "Because it should use the price they paid.");
     }
 

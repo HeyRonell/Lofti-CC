@@ -20,6 +20,8 @@ public class CartItem
     @Column(name = "quantity")
     private int quantity = 1;
 
+    private String size = ""; // like M or 9; empty if no size was chosen
+
     public int getCartItemId()
     {
         return cartItemId;
@@ -58,5 +60,15 @@ public class CartItem
     public void setQuantity(int quantity)
     {
         this.quantity = quantity;
+    }
+
+    public String getSize()
+    {
+        return size;
+    }
+
+    public void setSize(String size)
+    {
+        this.size = size;
     }
 }

@@ -11,7 +11,7 @@ public interface ShoppingCartRepository extends JpaRepository<CartItem, Integer>
 {
     List<CartItem> findByUserId(int userId);
 
-    CartItem findByUserIdAndProductId(int userId, int productId);
+    CartItem findByUserIdAndProductIdAndSize(int userId, int productId, String size);
 
     void deleteByUserId(int userId);
 }

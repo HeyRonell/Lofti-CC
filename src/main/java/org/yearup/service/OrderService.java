@@ -71,6 +71,7 @@ public class OrderService
         {
             OrderLineItem newItem = new OrderLineItem();
             newItem.setProductId(item.getProductId());
+            newItem.setSize(item.getSize());
 
             // the price is copied too, so old orders show what the customer really paid
             newItem.setSalesPrice(item.getProduct().getPrice());
@@ -102,7 +103,7 @@ public class OrderService
             for (OrderLineItem line : orderLineItemRepository.findByOrderId(order.getOrderId()))
             {
                 Product product = productService.getById(line.getProductId());
-                details.add(new OrderedProduct(product, line.getQuantity(), line.getSalesPrice()));
+                details.add(new OrderedProduct(product, line.getSize(), line.getQuantity(), line.getSalesPrice()));
             }
 
             history.add(details);

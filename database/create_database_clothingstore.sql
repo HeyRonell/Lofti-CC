@@ -74,6 +74,7 @@ CREATE TABLE order_line_items (
     order_line_item_id INT NOT NULL AUTO_INCREMENT,
     order_id INT NOT NULL,
     product_id INT NOT NULL,
+    size VARCHAR(10) NOT NULL DEFAULT '', -- like M or 9; empty if no size was chosen
     sales_price DECIMAL(10, 2) NOT NULL,
     quantity INT NOT NULL,
     discount DECIMAL(10, 2) NOT NULL DEFAULT 0,
@@ -87,9 +88,10 @@ CREATE TABLE shopping_cart (
     cart_item_id INT NOT NULL AUTO_INCREMENT,
     user_id INT NOT NULL,
     product_id INT NOT NULL,
+    size VARCHAR(10) NOT NULL DEFAULT '', -- like M or 9; empty if no size was chosen
     quantity INT NOT NULL DEFAULT 1,
     PRIMARY KEY (cart_item_id),
-    UNIQUE KEY uq_cart_user_product (user_id, product_id),
+    UNIQUE KEY uq_cart_user_product_size (user_id, product_id, size),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (product_id) REFERENCES products(product_id)
 );

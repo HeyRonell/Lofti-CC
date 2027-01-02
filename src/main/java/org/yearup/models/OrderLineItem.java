@@ -22,6 +22,7 @@ public class OrderLineItem {
     private BigDecimal salesPrice;
 
     private int quantity;
+    private String size = ""; // the size that was bought
     private BigDecimal discount = BigDecimal.ZERO;
 
     // getters and setters
@@ -64,6 +65,14 @@ public class OrderLineItem {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
     }
 
     public BigDecimal getDiscount() {

@@ -78,12 +78,12 @@ class ShoppingCartControllerTest
     @Test
     public void addToCart_shouldReturn_201_andTheUpdatedCart()
     {
-        // arrange - this only matches user 4 and product 15, so mixed-up values would fail
+        // arrange - this only matches user 4, product 15 and size M, so mixed-up values would fail
         ShoppingCart updated = new ShoppingCart();
-        when(shoppingCartService.addProduct(4, 15)).thenReturn(updated);
+        when(shoppingCartService.addProduct(4, 15, "M")).thenReturn(updated);
 
         // act
-        ResponseEntity<ShoppingCart> response = controller.addToCart(ron, 15);
+        ResponseEntity<ShoppingCart> response = controller.addToCart(ron, 15, "M");
 
         // assert
         assertEquals(HttpStatus.CREATED, response.getStatusCode(), "Because adding to the cart should return 201.");
@@ -100,13 +100,26 @@ class ShoppingCartControllerTest
         item.setQuantity(3);
 
         ShoppingCart updated = new ShoppingCart();
-        when(shoppingCartService.updateQuantity(4, 15, 3)).thenReturn(updated);
+        when(shoppingCartService.updateQuantity(4, 15, "M", 3)).thenReturn(updated);
 
         // act
-        ShoppingCart actual = controller.updateCart(ron, 15, item);
+        ShoppingCart actual = controller.updateCart(ron, 15, "M", item);
 
-        // assert - passes only if the user, product and quantity were sent in the right order
+        // assert - passes only if the user, product, size and quantity were sent in the right order
         assertSame(updated, actual, "Because product 15 should be set to 3 in user 4's cart.");
+    }
+
+    // ---------- DELETE /cart/products/{productId} ----------
+
+    @Test
+    public void removeFromCart_shouldRemove_onlyTheSizeThatWasSent()
+    {
+        // arrange
+        ShoppingCart updated = new ShoppingCart();
+        when(shoppingCartService.removeProduct(4, 15, "M")).thenReturn(updated);
+
+        // act + assert
+        assertSame(updated, controller.removeFromCart(ron, 15, "M"), "Because only the Medium should be removed.");
     }
 
     // ---------- DELETE /cart ----------

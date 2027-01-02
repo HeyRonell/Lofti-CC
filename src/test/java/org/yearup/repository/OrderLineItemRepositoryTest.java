@@ -35,6 +35,7 @@ class OrderLineItemRepositoryTest
         line.setProductId(productId);
         line.setSalesPrice(new BigDecimal(price));
         line.setQuantity(quantity);
+        line.setSize("M");
         return line;
     }
 
@@ -74,6 +75,7 @@ class OrderLineItemRepositoryTest
         assertEquals(8, actual.getProductId());
         assertEquals(new BigDecimal("79.99"), actual.getSalesPrice(), "Because the cents should not be lost.");
         assertEquals(2, actual.getQuantity());
+        assertEquals("M", actual.getSize());
 
         // compareTo treats 0 and 0.00 as equal, but equals() does not
         assertEquals(0, BigDecimal.ZERO.compareTo(actual.getDiscount()), "Because the discount should start at zero.");
@@ -111,7 +113,7 @@ class OrderLineItemRepositoryTest
         // act - plain SQL with the names from the clothing store script.
         // This fails if @Table or @Column in OrderLineItem has a different name.
         Object[] row = (Object[]) entityManager.createNativeQuery(
-                        "SELECT order_id, product_id, sales_price, quantity, discount " +
+                        "SELECT order_id, product_id, sales_price, quantity, discount, size " +
                         "FROM order_line_items WHERE order_line_item_id = :lineId")
                 .setParameter("lineId", lineId)
                 .getSingleResult();
@@ -120,5 +122,6 @@ class OrderLineItemRepositoryTest
         assertEquals(12, ((Number) row[0]).intValue(), "Because order_id should hold the order's ID.");
         assertEquals(8, ((Number) row[1]).intValue(), "Because product_id should hold the product's ID.");
         assertEquals(new BigDecimal("79.99"), row[2], "Because sales_price should hold the price.");
+        assertEquals("M", row[5], "Because size should hold the size.");
     }
 }
