@@ -39,6 +39,7 @@ class ShoppingCartServiceTest
         row.setUserId(userId);
         row.setProductId(productId);
         row.setQuantity(quantity);
+        row.setSize("M");
         return row;
     }
 
@@ -57,8 +58,8 @@ class ShoppingCartServiceTest
 
         // assert
         assertEquals(2, cart.getItems().size(), "Because the user has two different products.");
-        assertSame(jacket, cart.get(8).getProduct(), "Because the full product should be attached.");
-        assertEquals(2, cart.get(8).getQuantity(), "Because the quantity should come from the cart row.");
+        assertSame(jacket, cart.get(8, "M").getProduct(), "Because the full product should be attached.");
+        assertEquals(2, cart.get(8, "M").getQuantity(), "Because the quantity should come from the cart row.");
         assertEquals(new BigDecimal("194.97"), cart.getTotal(), "Because 79.99 x 2 + 34.99 = 194.97.");
     }
 
@@ -76,16 +77,64 @@ class ShoppingCartServiceTest
         assertEquals(BigDecimal.ZERO, cart.getTotal(), "Because an empty cart costs nothing.");
     }
 
+    @Test
+    public void getByUserId_shouldKeep_twoSizesOfTheSameProductApart()
+    {
+        // arrange - the same jacket in Medium and in Large
+        CartItem large = row(4, 8, 1);
+        large.setSize("L");
+        when(shoppingCartRepository.findByUserId(4)).thenReturn(List.of(row(4, 8, 2), large));
+        when(productService.getById(8)).thenReturn(jacket);
+
+        // act
+        ShoppingCart cart = shoppingCartService.getByUserId(4);
+
+        // assert
+        assertEquals(2, cart.getItems().size(), "Because Medium and Large are different items.");
+        assertEquals(2, cart.get(8, "M").getQuantity());
+        assertEquals(1, cart.get(8, "L").getQuantity());
+        assertEquals(new BigDecimal("239.97"), cart.getTotal(), "Because 79.99 x 3 = 239.97.");
+    }
+
+    @Test
+    public void getByUserId_shouldUse_onlyTheProductIdAsTheKey_whenThereIsNoSize()
+    {
+        // arrange
+        CartItem noSize = row(4, 8, 1);
+        noSize.setSize("");
+        when(shoppingCartRepository.findByUserId(4)).thenReturn(List.of(noSize));
+        when(productService.getById(8)).thenReturn(jacket);
+
+        // act + assert
+        assertTrue(shoppingCartService.getByUserId(4).getItems().containsKey("8"), "Because this is how the cart looked before sizes.");
+    }
+
+    // ---------- removeProduct ----------
+
+    @Test
+    public void removeProduct_shouldDelete_onlyTheSizeThatWasChosen()
+    {
+        // arrange
+        CartItem medium = row(4, 8, 2);
+        when(shoppingCartRepository.findByUserIdAndProductIdAndSize(4, 8, "M")).thenReturn(medium);
+
+        // act
+        shoppingCartService.removeProduct(4, 8, "M");
+
+        // assert
+        verify(shoppingCartRepository).delete(medium);
+    }
+
     // ---------- addProduct ----------
 
     @Test
     public void addProduct_shouldSave_aNewRowWithQuantity1_whenTheProductIsNotInTheCart()
     {
         // arrange - null means the product isn't in the cart yet
-        when(shoppingCartRepository.findByUserIdAndProductId(4, 8)).thenReturn(null);
+        when(shoppingCartRepository.findByUserIdAndProductIdAndSize(4, 8, "M")).thenReturn(null);
 
         // act
-        shoppingCartService.addProduct(4, 8);
+        shoppingCartService.addProduct(4, 8, "M");
 
         // assert - the service creates this row itself, so the captor grabs whatever was passed to save()
         ArgumentCaptor<CartItem> captor = ArgumentCaptor.forClass(CartItem.class);
@@ -94,6 +143,7 @@ class ShoppingCartServiceTest
 
         assertEquals(4, saved.getUserId(), "Because the row should belong to user 4.");
         assertEquals(8, saved.getProductId(), "Because product 8 was added.");
+        assertEquals("M", saved.getSize(), "Because a Medium was added.");
         assertEquals(1, saved.getQuantity(), "Because the first add should start at 1.");
     }
 
@@ -102,10 +152,10 @@ class ShoppingCartServiceTest
     {
         // arrange - starts at 2, so a result of 3 proves it added 1 instead of resetting
         CartItem existing = row(4, 8, 2);
-        when(shoppingCartRepository.findByUserIdAndProductId(4, 8)).thenReturn(existing);
+        when(shoppingCartRepository.findByUserIdAndProductIdAndSize(4, 8, "M")).thenReturn(existing);
 
         // act
-        shoppingCartService.addProduct(4, 8);
+        shoppingCartService.addProduct(4, 8, "M");
 
         // assert
         assertEquals(3, existing.getQuantity(), "Because 2 + 1 = 3.");
@@ -120,10 +170,10 @@ class ShoppingCartServiceTest
         when(productService.getById(8)).thenReturn(jacket);
 
         // act
-        ShoppingCart cart = shoppingCartService.addProduct(4, 8);
+        ShoppingCart cart = shoppingCartService.addProduct(4, 8, "M");
 
         // assert
-        assertTrue(cart.contains(8), "Because the returned cart should include the new product.");
+        assertTrue(cart.contains(8, "M"), "Because the returned cart should include the new product.");
     }
 
     // ---------- updateQuantity ----------
@@ -133,10 +183,10 @@ class ShoppingCartServiceTest
     {
         // arrange
         CartItem existing = row(4, 8, 2);
-        when(shoppingCartRepository.findByUserIdAndProductId(4, 8)).thenReturn(existing);
+        when(shoppingCartRepository.findByUserIdAndProductIdAndSize(4, 8, "M")).thenReturn(existing);
 
         // act
-        shoppingCartService.updateQuantity(4, 8, 5);
+        shoppingCartService.updateQuantity(4, 8, "M", 5);
 
         // assert - 5, not 7, because it replaces the old quantity instead of adding to it
         assertEquals(5, existing.getQuantity(), "Because the quantity should be set to 5.");
@@ -147,10 +197,10 @@ class ShoppingCartServiceTest
     public void updateQuantity_shouldNotSave_whenTheProductIsNotInTheCart()
     {
         // arrange
-        when(shoppingCartRepository.findByUserIdAndProductId(4, 8)).thenReturn(null);
+        when(shoppingCartRepository.findByUserIdAndProductIdAndSize(4, 8, "M")).thenReturn(null);
 
         // act
-        shoppingCartService.updateQuantity(4, 8, 5);
+        shoppingCartService.updateQuantity(4, 8, "M", 5);
 
         // assert - the guidelines say to update only products already in the cart
         verify(shoppingCartRepository, never()).save(any());
