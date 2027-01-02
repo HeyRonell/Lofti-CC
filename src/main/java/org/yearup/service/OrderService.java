@@ -36,8 +36,7 @@ public class OrderService
 
     // favorite line of code
 
-    // @Transactional makes it all or nothing: if any step fails, everything is undone,
-    // so a customer never ends up with half an order, or an empty cart and no order
+    // @Transactional makes it all or nothing: if any step fails, everything is undone.
     @Transactional
     public Order checkout(int userId)
     {
