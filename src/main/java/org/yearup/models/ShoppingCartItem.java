@@ -9,6 +9,7 @@ public class ShoppingCartItem
 {
     private Product product = null;
     private int quantity = 1;
+    private String size = "";
     private BigDecimal discountPercent = BigDecimal.ZERO;
 
     public Product getProduct()
@@ -29,6 +30,16 @@ public class ShoppingCartItem
     public void setQuantity(int quantity)
     {
         this.quantity = quantity;
+    }
+
+    public String getSize()
+    {
+        return size;
+    }
+
+    public void setSize(String size)
+    {
+        this.size = size;
     }
 
     public BigDecimal getDiscountPercent()

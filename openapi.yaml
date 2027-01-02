@@ -158,14 +158,14 @@ components:
 
     ShoppingCart:
       type: object
-      description: The current user's cart. Items map is keyed by productId.
+      description: The current user's cart. Items are keyed by productId, plus the size if there is one, like "8-M".
       properties:
         items:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/ShoppingCartItem'
           example:
-            "8":
+            "8-M":
               product:
                 productId: 8
                 name: "Oversized Denim Jacket"
@@ -176,10 +176,11 @@ components:
                 stock: 25
                 featured: true
                 imageUrl: "full-black-denim-jacket.jpg"
+              size: "M"
               quantity: 2
               discountPercent: 0
               lineTotal: 159.98
-            "10":
+            "10-L":
               product:
                 productId: 10
                 name: "Shoulder Stripe T-Shirt"
@@ -190,6 +191,7 @@ components:
                 stock: 70
                 featured: false
                 imageUrl: "full-stripe-tshirt.jpg"
+              size: "L"
               quantity: 1
               discountPercent: 0
               lineTotal: 24.99
@@ -204,6 +206,10 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/Product'
+        size:
+          type: string
+          description: Empty if no size was chosen
+          example: M
         quantity:
           type: integer
           example: 2
@@ -316,6 +322,10 @@ components:
       properties:
         product:
           $ref: '#/components/schemas/Product'
+        size:
+          type: string
+          description: Empty if no size was chosen
+          example: M
         quantity:
           type: integer
           example: 2
@@ -748,7 +758,7 @@ paths:
     post:
       tags: [Shopping Cart]
       summary: Add product to cart
-      description: Adds a product to the cart with quantity 1. If the product is already in the cart, increments the quantity by 1. No request body needed - the product ID is in the URL.
+      description: Adds a product to the cart with quantity 1. If that product is already in the cart in the same size, increments the quantity by 1. No request body needed - the product ID is in the URL.
       operationId: addProductToCart
       security:
         - bearerAuth: []
@@ -760,6 +770,14 @@ paths:
           schema:
             type: integer
           example: 8
+        - name: size
+          in: query
+          required: false
+          description: The size, like M or 9. Leave it out for a product without sizes.
+          schema:
+            type: string
+            maxLength: 10
+          example: M
       responses:
         '201':
           description: Product added. Returns the whole updated cart.
@@ -785,6 +803,14 @@ paths:
           schema:
             type: integer
           example: 8
+        - name: size
+          in: query
+          required: false
+          description: The size, like M or 9. Leave it out for a product without sizes.
+          schema:
+            type: string
+            maxLength: 10
+          example: M
       requestBody:
         required: true
         content:
@@ -818,6 +844,14 @@ paths:
           schema:
             type: integer
           example: 8
+        - name: size
+          in: query
+          required: false
+          description: The size, like M or 9. Leave it out for a product without sizes.
+          schema:
+            type: string
+            maxLength: 10
+          example: M
       responses:
         '200':
           description: The updated cart

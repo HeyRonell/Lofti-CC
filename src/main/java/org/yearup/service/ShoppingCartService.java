@@ -30,20 +30,22 @@ public class ShoppingCartService
             ShoppingCartItem item = new ShoppingCartItem();
             item.setProduct(productService.getById(row.getProductId()));
             item.setQuantity(row.getQuantity());
+            item.setSize(row.getSize());
             cart.add(item);
         }
         return cart;
     }
 
-    // adds the product, or one more if it is already in the cart
-    public ShoppingCart addProduct(int userId, int productId) {
+    // adds the product, or one more if that product is already in the cart in the same size
+    public ShoppingCart addProduct(int userId, int productId, String size) {
 
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndSize(userId, productId, size);
 
         if (row == null) { // not in the cart yet, so start a new row
             row = new CartItem();
             row.setUserId(userId);
             row.setProductId(productId);
+            row.setSize(size);
         } else {
             row.setQuantity(row.getQuantity() + 1);
         }
@@ -52,8 +54,8 @@ public class ShoppingCartService
     }
 
     @Transactional
-    public ShoppingCart removeProduct(int userId, int productId) {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+    public ShoppingCart removeProduct(int userId, int productId, String size) {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndSize(userId, productId, size);
         if (row != null) {
             shoppingCartRepository.delete(row);
         }
@@ -62,8 +64,8 @@ public class ShoppingCartService
     }
 
     @Transactional
-    public ShoppingCart updateQuantity(int userId, int productId, int quantity) {
-        CartItem row = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+    public ShoppingCart updateQuantity(int userId, int productId, String size, int quantity) {
+        CartItem row = shoppingCartRepository.findByUserIdAndProductIdAndSize(userId, productId, size);
 
         if (row != null) {
             row.setQuantity(quantity);
